@@ -62,6 +62,10 @@ class UncoForm
                                     ->label('Описание новости')
                                     ->placeholder('Подробный текст новости...')
                                     ->required()
+                                    ->resizableImages()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('news')
+                                    ->helperText('Совет: кликните на изображение, чтобы изменить его размер за угловые маркеры или удалить клавишей Backspace/Delete. Несколько изображений подряд на сайте автоматически выстраиваются в аккуратную адаптивную галерею-сетку.')
                                     ->columnSpanFull(),
 
                                 TextInput::make('keywords')

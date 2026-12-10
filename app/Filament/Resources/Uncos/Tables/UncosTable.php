@@ -8,6 +8,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 
 class UncosTable
 {
@@ -40,9 +41,11 @@ class UncosTable
 
                 TextColumn::make('description')
                     ->label('Описание')
-                    ->html()
-                    ->limit(60)
+                    ->state(fn ($record): string => trim(preg_replace('/\s+/', ' ', strip_tags((string) $record->description))))
+                    ->limit(100)
+                    ->lineClamp(2)
                     ->wrap()
+                    ->tooltip(fn ($record): string => Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) $record->description))), 250))
                     ->toggleable(),
             ])
             ->filters([

@@ -44,7 +44,7 @@
                 <img src="{{ asset('storage/' . $unco->image) }}" alt="{{ $unco->title }}" onerror="this.src='/img/news/cosmetology.jpg'">
             </div>
             <div class="news-detail-text">
-                {!! strip_tags(preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', $unco->description), '<p><a><br><ul><ol><li><strong><em><b><i><h2><h3><h4><span><div>') !!}
+                {!! preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', $unco->description) !!}
             </div>
         </div>
 

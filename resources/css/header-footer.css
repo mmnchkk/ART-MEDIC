@@ -1,4 +1,5 @@
 @import "fonts.css";
+@import "lightbox.css";
 
 [x-cloak] {
     display: none !important;

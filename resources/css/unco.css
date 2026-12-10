@@ -306,31 +306,42 @@
     font-size: 17px;
     line-height: 1.75;
     color: #2b2b2b;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
     word-break: break-word;
     overflow-wrap: anywhere;
     min-width: 0;
 }
 
-/* Параграфы */
+/* Параграфы: строчные inline-картинки внутри текста/параграфов как в Word */
 .news-detail-text p {
     margin: 0 0 1.1rem 0;
+    line-height: inherit;
 }
 
 .news-detail-text p:last-child {
     margin-bottom: 0;
 }
 
-/* Встроенные картинки */
+.news-detail-text p:has(> img:only-child) {
+    display: inline-block;
+    vertical-align: top;
+    margin: 6px 10px 6px 0;
+    max-width: 100%;
+}
+
+/* Картинки в тексте: ведут себя естественно как inline-block элементы (как в Word) */
 .news-detail-text img {
+    display: inline-block;
+    vertical-align: top;
     max-width: 100%;
     height: auto;
-    border-radius: 14px;
-    display: block;
-    margin: 1.5rem 0;
+    border-radius: 12px;
+    margin: 6px 10px 6px 0;
     box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.news-detail-text img:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
 }
 
 /* Заголовки */

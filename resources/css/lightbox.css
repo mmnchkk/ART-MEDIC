@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Image Preview / Lightbox Modal
+   ========================================================================== */
+
+/* Cursor indication for zoomable images across all pages */
+.home-results-card,
+.home-results-card img,
+.clinic-gallery-item,
+.clinic-gallery-item img,
+.service-result-card,
+.service-result-card img,
+.service-result-img,
+.news-detail-text img,
+.news-detail-image-wrapper img,
+.project-gallery-slide,
+.project-gallery-slide img,
+.project-hero-wrapper img,
+.promotions-detail-image-box img,
+.promotions-detail-text img,
+[data-preview],
+[data-zoom],
+.zoomable-img {
+    cursor: zoom-in !important;
+}
+
+/* Lightbox Overlay */
+.art-lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 12, 16, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.art-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Header with info & close button */
+.art-lightbox-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2rem;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+}
+
+.art-lightbox-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #ffffff;
+    font-family: Onest, sans-serif;
+    max-width: calc(100% - 80px);
+}
+
+.art-lightbox-counter {
+    background: rgba(255, 255, 255, 0.18);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.art-lightbox-caption {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.art-lightbox-close {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: auto;
+}
+
+.art-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.08);
+}
+
+/* Main Image Container */
+.art-lightbox-content {
+    position: relative;
+    max-width: 92vw;
+    max-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+}
+
+.art-lightbox-img {
+    max-width: 92vw;
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.art-lightbox.active .art-lightbox-img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Nav buttons (prev / next) */
+.art-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.art-lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.art-lightbox-nav.prev {
+    left: 2rem;
+}
+
+.art-lightbox-nav.next {
+    right: 2rem;
+}
+
+@media (max-width: 768px) {
+    .art-lightbox-header {
+        padding: 1rem 1.25rem;
+    }
+
+    .art-lightbox-nav {
+        width: 44px;
+        height: 44px;
+    }
+
+    .art-lightbox-nav.prev {
+        left: 0.75rem;
+    }
+
+    .art-lightbox-nav.next {
+        right: 0.75rem;
+    }
+
+    .art-lightbox-img {
+        max-width: 96vw;
+        max-height: 80vh;
+    }
+}

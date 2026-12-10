@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
 use App\Models\ServiceCategorySectionAll;
 use App\Models\ServiceCategorySection;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use App\Services\ImageOptimizerService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -38,6 +41,20 @@ class AppServiceProvider extends ServiceProvider
             }
 
             $view->with('headerServices', $headerServices);
+        });
+
+        // Автоматическая оптимизация и ресайз для загружаемых в админке изображений
+        FileUpload::configureUsing(function (FileUpload $component): void {
+            $component
+                ->imageResizeMode('contain')
+                ->imageResizeTargetWidth('1920')
+                ->imageResizeTargetHeight('1920')
+                ->imageResizeUpscale(false);
+        });
+
+        RichEditor::configureUsing(function (RichEditor $component): void {
+            $component
+                ->fileAttachmentsVisibility('public');
         });
     }
 }
