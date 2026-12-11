@@ -78,7 +78,7 @@
     margin: 0;
     display: flex;
     align-items: flex-start;
-    color: #92B5DF;
+    color: #906365;
 }
 
 .news-title svg {
@@ -127,7 +127,7 @@
     flex-direction: column;
     box-sizing: border-box;
     padding: 16px;
-    background: #F6F8FA;
+    background: #F6F6F7;
     border-radius: 16px;
     text-decoration: none;
     transition: transform 0.2s ease;
@@ -187,7 +187,7 @@
 }
 
 .news-card-date {
-    color: #92B5DF;
+    color: #906365;
     font-size: 14px;
     font-weight: 400;
     margin-top: auto;
@@ -220,12 +220,12 @@
 .news-page-arrow {
     width: 44px;
     height: 44px;
-    background: #37241B;
+    background: #773232;
     border-radius: 8px;
 }
 
 .news-page-arrow:not(.disabled):hover {
-    background: #50372A;
+    background: #5E2626;
 }
 
 .news-page-arrow.disabled {
@@ -237,7 +237,7 @@
 .news-page-dots {
     min-width: 44px;
     height: 44px;
-    background: #F6F8FA;
+    background: #F6F6F7;
     border-radius: 4px;
     color: #212529;
     font-size: 16px;
@@ -245,7 +245,7 @@
 }
 
 .news-page-num:hover {
-    background: #e2e8f0;
+    background: #E4E4E7;
 }
 
 .news-page-num.active {
@@ -263,7 +263,7 @@
    ------------------------------------- */
 
 .news-title-link {
-    color: #92B5DF;
+    color: #906365;
     transition: opacity 0.2s;
     display: inline-flex;
 }
@@ -363,12 +363,12 @@
 
 /* Код */
 .news-detail-text pre {
-    background: #F1F3F6;
+    background: #F1F1F2;
     border-radius: 12px;
     padding: 1.2rem 1.4rem;
     overflow-x: auto;
     margin: 1.2rem 0;
-    border-left: 3px solid #92B5DF;
+    border-left: 3px solid #906365;
 }
 
 .news-detail-text pre code {
@@ -385,7 +385,7 @@
 .news-detail-text code {
     font-family: "Menlo", "Monaco", "Courier New", monospace;
     font-size: 14px;
-    background: #F1F3F6;
+    background: #F1F1F2;
     padding: 2px 6px;
     border-radius: 5px;
     color: #37241B;
@@ -393,8 +393,8 @@
 
 /* Цитата */
 .news-detail-text blockquote {
-    border-left: 4px solid #92B5DF;
-    background: #F6F9FC;
+    border-left: 4px solid #906365;
+    background: #F6F6F7;
     border-radius: 0 12px 12px 0;
     padding: 1rem 1.4rem;
     margin: 1.2rem 0;
@@ -418,7 +418,7 @@
 
 .news-detail-text ul li::before {
     content: "—";
-    color: #92B5DF;
+    color: #906365;
     font-weight: 600;
     margin-right: 0.6rem;
 }
@@ -444,11 +444,11 @@
     overflow: hidden;
     font-size: 15px;
     margin: 1.2rem 0;
-    border: 1px solid #E5E9EF;
+    border: 1px solid #E5E5E7;
 }
 
 .news-detail-text table th {
-    background: #37241B;
+    background: #773232;
     color: #ffffff;
     font-weight: 600;
     text-align: left;
@@ -459,7 +459,7 @@
     background: #ffffff;
     padding: 9px 16px;
     color: #2b2b2b;
-    border-top: 1px solid #E5E9EF;
+    border-top: 1px solid #E5E5E7;
 }
 
 .news-detail-text table tr:nth-child(even) td {
@@ -476,7 +476,7 @@
 
 /* Ссылки */
 .news-detail-text a {
-    color: #92B5DF;
+    color: #906365;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;

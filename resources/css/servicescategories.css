@@ -77,11 +77,11 @@
     align-items: flex-start;
     width: fit-content;
     max-width: 100%;
-    color: #92B5DF;
+    color: #906365;
     line-height: 1.2;
     min-width: 0;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .services-categories-title svg {
@@ -95,7 +95,7 @@
 
 @media (max-width: 768px) {
     .services-categories-title {
-        font-size: 32px;
+        font-size: clamp(24px, 7vw, 32px);
     }
 
     .services-categories-title svg {
@@ -129,7 +129,7 @@
 
 /* Карточка категории */
 .services-category-card {
-    background-color: #F4F8FC;
+    background-color: #F6F6F7;
     border-radius: 24px;
     min-height: 190px;
     padding: 2.5rem 2rem;
@@ -149,7 +149,7 @@
 .services-category-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
-    background-color: #eaf1f8;
+    background-color: #ECECEE;
 }
 
 .services-category-name {
@@ -165,7 +165,7 @@
 }
 
 .services-category-card:hover .services-category-name {
-    color: #92B5DF;
+    color: #906365;
 }
 
 @media (max-width: 768px) {

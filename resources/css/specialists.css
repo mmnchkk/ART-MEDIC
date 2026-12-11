@@ -82,7 +82,7 @@
     margin: 0;
     display: flex;
     align-items: flex-start;
-    color: #92B5DF;
+    color: #906365;
     line-height: 1.2;
 }
 
@@ -154,7 +154,7 @@
     justify-content: center;
     padding: 0.6rem 1.25rem;
     border-radius: 8px;
-    background-color: #F4F7FF;
+    background-color: #F6F6F7;
     color: #212529;
     font-size: 15px;
     font-weight: 500;
@@ -166,12 +166,12 @@
 }
 
 .specialists-filter-item:hover {
-    background-color: #e5ecfd;
+    background-color: #ECECEE;
     color: #000000;
 }
 
 .specialists-filter-item.active {
-    background-color: #37241B;
+    background-color: #773232;
     color: #ffffff;
 }
 
@@ -195,7 +195,7 @@
     flex-direction: row;
     gap: 1.25rem;
     padding: 1.25rem;
-    background-color: #F4F7FF;
+    background-color: #F6F6F7;
     border-radius: 20px;
     text-decoration: none;
     color: inherit;
@@ -215,7 +215,7 @@
     max-width: 240px;
     border-radius: 12px;
     overflow: hidden;
-    background: #e2e8f0;
+    background: #E4E4E7;
     display: flex;
 }
 

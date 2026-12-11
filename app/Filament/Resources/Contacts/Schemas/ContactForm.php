@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Contacts\Schemas;
 
+use App\Models\Contact;
 use Filament\Schemas\Components\Group;
 use Filament\Forms\Components\Repeater;
 use Filament\Schemas\Components\Section;
@@ -38,6 +39,51 @@ class ContactForm
                             ])
                             ->columns(2),
 
+                        Section::make('Онлайн-запись')
+                            ->description('Внешняя ссылка для всех кнопок «Записаться» на сайте (шапка, подвал, главный экран, страницы врачей)')
+                            ->icon('heroicon-o-calendar-days')
+                            ->schema([
+                                TextInput::make('booking_url')
+                                    ->label('Ссылка на онлайн-запись')
+                                    ->placeholder(Contact::DEFAULT_BOOKING_URL)
+                                    ->url()
+                                    ->maxLength(500)
+                                    ->nullable()
+                                    ->columnSpanFull(),
+                            ]),
+
+                        Section::make('Социальные сети и мессенджеры')
+                            ->description('Ссылки для кнопок MAX и ВКонтакте в подвале сайта')
+                            ->icon('heroicon-o-share')
+                            ->schema([
+                                TextInput::make('vk_url')
+                                    ->label('Ссылка на ВКонтакте (VK)')
+                                    ->placeholder('https://vk.com/artmedica')
+                                    ->url()
+                                    ->maxLength(255)
+                                    ->nullable(),
+
+                                TextInput::make('max_url')
+                                    ->label('Ссылка на MAX')
+                                    ->placeholder('https://max.ru/...')
+                                    ->url()
+                                    ->maxLength(255)
+                                    ->nullable(),
+                            ])
+                            ->columns(2),
+
+                        Section::make('Карта 2GIS')
+                            ->description('API-ключ для отображения карты на странице контактов')
+                            ->icon('heroicon-o-map')
+                            ->schema([
+                                TextInput::make('dgis_api_key')
+                                    ->label('API-ключ 2GIS')
+                                    ->placeholder('2596746f-69ca-47f4-b661-215d46b31128')
+                                    ->maxLength(255)
+                                    ->nullable()
+                                    ->columnSpanFull(),
+                            ]),
+
                         Section::make('Телефоны')
                             ->description('Список контактных номеров клиники')
                             ->icon('heroicon-o-phone')
@@ -48,8 +94,12 @@ class ContactForm
                                     ->schema([
                                         TextInput::make('phone')
                                             ->label('Телефон')
-                                            ->placeholder('+7 (495) 000-00-00')
-                                            ->tel()
+                                            ->placeholder('+7 (351) 000-00-00')
+                                            ->mask('+7 (999) 999-99-99')
+                                            ->regex('/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/')
+                                            ->validationMessages([
+                                                'regex' => 'Укажите телефон полностью в формате +7 (999) 999-99-99.',
+                                            ])
                                             ->required(),
 
                                         TextInput::make('description')

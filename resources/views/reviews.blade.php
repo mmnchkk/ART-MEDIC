@@ -12,8 +12,12 @@
     <div>
         <h2>{{ $review->first_name }} {{ $review->middle_name }} {{ $review->last_name }}</h2>
         <p>Рейтинг: {{ $review->rating }}</p>
-        <p>{{ $review->desc_story }}</p>
-        <p>{{ $review->desc_like }}</p>
+        @php
+            $cleanStory = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $review->desc_story);
+            $cleanLike = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $review->desc_like);
+        @endphp
+        <div class="rich-content">{!! $cleanStory !== strip_tags($cleanStory) ? $cleanStory : nl2br(e($cleanStory)) !!}</div>
+        <div class="rich-content">{!! $cleanLike !== strip_tags($cleanLike) ? $cleanLike : nl2br(e($cleanLike)) !!}</div>
         <p>Дата: {{ $review->date }}</p>
     </div>
     @endforeach

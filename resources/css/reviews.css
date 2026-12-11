@@ -66,7 +66,7 @@
     font-weight: 600;
     display: flex;
     align-items: flex-start;
-    color: #92B5DF;
+    color: #906365;
     margin: 0;
 }
 
@@ -89,7 +89,7 @@
 .review-card {
     flex: 0 0 100%;
     scroll-snap-align: start;
-    background-color: #F6F8FA;
+    background-color: #F6F6F7;
     border-radius: 1.5rem;
     padding: 2.5rem;
     display: flex;
@@ -177,5 +177,5 @@
 
 .review-date {
     font-size: 16px;
-    color: #92B5DF;
+    color: #906365;
 }

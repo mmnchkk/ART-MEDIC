@@ -23,6 +23,7 @@ class QuestionAnswersTable
 
                 TextColumn::make('answer')
                     ->label('Ответ')
+                    ->state(fn ($record): string => trim(preg_replace('/\s+/', ' ', strip_tags((string) $record->answer))))
                     ->searchable()
                     ->limit(80)
                     ->wrap(),

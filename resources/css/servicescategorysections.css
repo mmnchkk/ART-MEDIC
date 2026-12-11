@@ -75,7 +75,7 @@
 
 @media (min-width: 1024px) {
     .services-sections-header {
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+        grid-template-columns: minmax(min-content, 1.1fr) minmax(0, 2fr);
         gap: 3rem;
     }
 }
@@ -88,11 +88,11 @@
     align-items: flex-start;
     width: fit-content;
     max-width: 100%;
-    color: #92B5DF;
+    color: #906365;
     line-height: 1.2;
     min-width: 0;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .services-sections-title svg {
@@ -118,7 +118,7 @@
 
 @media (max-width: 768px) {
     .services-sections-title {
-        font-size: 32px;
+        font-size: clamp(24px, 7vw, 32px);
     }
 
     .services-sections-title svg {
@@ -142,7 +142,7 @@
 }
 
 .services-section-card {
-    background-color: #F4F8FC;
+    background-color: #F6F6F7;
     border-radius: 24px;
     padding: 2.25rem 2.5rem;
     display: flex;
@@ -209,7 +209,7 @@
 }
 
 .services-section-btn {
-    background-color: #37241B;
+    background-color: #773232;
     color: #ffffff;
     border-radius: 9999px;
     padding: 0.85rem 2.5rem;
@@ -261,8 +261,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
-    color: #94a3b8;
+    background: linear-gradient(135deg, #ECECEE 0%, #E4E4E7 100%);
+    color: #9CA3AF;
 }
 
 .services-section-placeholder svg {

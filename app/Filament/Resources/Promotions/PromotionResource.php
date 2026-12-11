@@ -19,9 +19,14 @@ class PromotionResource extends Resource
 {
     protected static ?string $model = Promotion::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Управление услугами';
+    protected static string|UnitEnum|null $navigationGroup = 'Маркетинг и пациенты';
     protected static ?string $navigationLabel = 'Акции';
-    protected static ?int $navigationSort = 5; 
+    protected static ?int $navigationSort = 1;
+
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::count();
+    }
 
     protected static ?string $modelLabel = 'Акция';
     protected static ?string $pluralModelLabel = 'Акции';

@@ -24,10 +24,10 @@
 @if($resultsList->count() > 0)
     <section class="home-results-section" id="homeResultsSection">
         <div class="home-results-container">
-            <!-- Шапка блока: Результат операций -->
+            <!-- Шапка блока: Результаты операций -->
             <div class="home-results-header">
                 <a href="{{ route('services.index') }}" class="home-results-title">
-                    <span>Результат операций</span>
+                    <span>Результаты операций</span>
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9M17 7V15"></path>
                     </svg>
@@ -39,23 +39,31 @@
             </div>
 
             <!-- Фильтры -->
-            <div class="home-results-filters" id="homeResultsFilters">
-                <button type="button" class="home-results-filter active" data-filter="all">Все</button>
+            <div class="home-results-filters" id="homeResultsFilters" role="tablist" aria-label="Фильтр результатов по услугам">
+                <button type="button" class="home-results-filter active" data-filter="all" role="tab" aria-selected="true">Все</button>
                 @foreach($servicesFilter as $srv)
-                    <button type="button" class="home-results-filter" data-filter="service-{{ $srv->id }}">{{ $srv->name }}</button>
+                    <button type="button" class="home-results-filter" data-filter="service-{{ $srv->id }}" role="tab" aria-selected="false">{{ $srv->name }}</button>
                 @endforeach
             </div>
 
-            <!-- Сетка карточек До / После (нативный HTML без Alpine for для максимальной стабильности сетки) -->
+            <!-- Горизонтальный слайдер карточек До / После (без блюра, с увеличением по клику) -->
             <div class="home-results-gallery" id="homeResultsGallery">
                 @foreach($resultsList as $result)
-                    <div class="home-results-card" data-service="service-{{ $result->service_id }}">
+                    <div class="home-results-card" data-service="service-{{ $result->service_id }}" tabindex="0" role="button" aria-label="Увеличить результат: {{ $result->service?->name ?? 'Результат операции' }}">
                         <img 
                             src="{{ asset('storage/' . $result->image) }}" 
                             alt="{{ $result->service?->name ?? 'Результат операции' }}" 
                             loading="lazy"
                             onerror="this.src='/img/review.png'"
                         >
+                        <span class="result-zoom-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line>
+                                <line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
                     </div>
                 @endforeach
             </div>
@@ -91,99 +99,93 @@
                 if (!cards.length) return;
 
                 let currentFilter = 'all';
-                let currentPage = 1;
 
-                function getItemsPerPage() {
-                    const w = window.innerWidth;
-                    if (w < 640) return 1;
-                    if (w < 1024) return 2;
-                    return 3;
-                }
-
-                function getFilteredCards() {
-                    if (currentFilter === 'all') {
-                        return cards;
-                    }
-                    return cards.filter(card => card.getAttribute('data-service') === currentFilter);
-                }
-
-                function render() {
-                    const filtered = getFilteredCards();
-                    const itemsPerPage = getItemsPerPage();
-                    const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
-
-                    if (currentPage > totalPages) {
-                        currentPage = 1;
-                    }
+                function updateButtons() {
+                    const maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+                    const needsScroll = maxScroll > 4;
 
                     if (paginationWrap) {
-                        paginationWrap.style.display = totalPages > 1 ? 'flex' : 'none';
+                        paginationWrap.style.display = needsScroll ? 'flex' : 'none';
                     }
 
-                    const startIndex = (currentPage - 1) * itemsPerPage;
-                    const endIndex = startIndex + itemsPerPage;
-
-                    cards.forEach(card => {
-                        card.style.display = 'none';
-                    });
-
-                    filtered.forEach((card, index) => {
-                        if (index >= startIndex && index < endIndex) {
-                            card.style.display = 'block';
-                        }
-                    });
+                    const atStart = gallery.scrollLeft <= 4;
+                    const atEnd = gallery.scrollLeft >= maxScroll - 4;
 
                     if (prevBtn) {
-                        prevBtn.disabled = currentPage <= 1;
-                        prevBtn.style.opacity = currentPage <= 1 ? '0.35' : '1';
-                        prevBtn.style.cursor = currentPage <= 1 ? 'not-allowed' : 'pointer';
+                        prevBtn.disabled = atStart;
+                        prevBtn.style.opacity = atStart ? '0.35' : '1';
+                        prevBtn.style.cursor = atStart ? 'not-allowed' : 'pointer';
                     }
 
                     if (nextBtn) {
-                        nextBtn.disabled = currentPage >= totalPages;
-                        nextBtn.style.opacity = currentPage >= totalPages ? '0.35' : '1';
-                        nextBtn.style.cursor = currentPage >= totalPages ? 'not-allowed' : 'pointer';
+                        nextBtn.disabled = atEnd;
+                        nextBtn.style.opacity = atEnd ? '0.35' : '1';
+                        nextBtn.style.cursor = atEnd ? 'not-allowed' : 'pointer';
                     }
+                }
+
+                function applyFilter() {
+                    cards.forEach(card => {
+                        const match = currentFilter === 'all' || card.getAttribute('data-service') === currentFilter;
+                        card.style.display = match ? 'block' : 'none';
+                    });
+                    gallery.scrollLeft = 0;
+                    requestAnimationFrame(updateButtons);
+                }
+
+                function getScrollStep() {
+                    const visibleCard = cards.find(c => c.style.display !== 'none');
+                    return visibleCard ? Math.max(visibleCard.offsetWidth + 16, gallery.clientWidth * 0.5) : gallery.clientWidth * 0.7;
                 }
 
                 filterBtns.forEach(btn => {
                     btn.addEventListener('click', function () {
-                        filterBtns.forEach(b => b.classList.remove('active'));
+                        filterBtns.forEach(b => {
+                            b.classList.remove('active');
+                            b.setAttribute('aria-selected', 'false');
+                        });
                         this.classList.add('active');
+                        this.setAttribute('aria-selected', 'true');
                         currentFilter = this.getAttribute('data-filter') || 'all';
-                        currentPage = 1;
-                        render();
+                        applyFilter();
                     });
                 });
 
                 if (prevBtn) {
-                    prevBtn.onclick = function () {
-                        if (currentPage > 1) {
-                            currentPage--;
-                            render();
-                        }
-                    };
+                    prevBtn.addEventListener('click', function () {
+                        gallery.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+                    });
                 }
 
                 if (nextBtn) {
-                    nextBtn.onclick = function () {
-                        const filtered = getFilteredCards();
-                        const itemsPerPage = getItemsPerPage();
-                        const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
-                        if (currentPage < totalPages) {
-                            currentPage++;
-                            render();
-                        }
-                    };
+                    nextBtn.addEventListener('click', function () {
+                        gallery.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+                    });
                 }
 
-                let resizeTimeout;
-                window.addEventListener('resize', function () {
-                    clearTimeout(resizeTimeout);
-                    resizeTimeout = setTimeout(render, 150);
+                // Поддержка открытия с клавиатуры (Enter / Space)
+                cards.forEach(card => {
+                    card.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            card.click();
+                        }
+                    });
                 });
 
-                render();
+                gallery.addEventListener('scroll', updateButtons, { passive: true });
+                window.addEventListener('resize', updateButtons);
+                cards.forEach(card => {
+                    const img = card.querySelector('img');
+                    if (img && !img.complete) {
+                        img.addEventListener('load', updateButtons);
+                    }
+                });
+                if (typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(updateButtons);
+                    ro.observe(gallery);
+                }
+                applyFilter();
             }
 
             if (document.readyState === 'loading') {

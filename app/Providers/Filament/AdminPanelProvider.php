@@ -2,16 +2,14 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Support\HtmlString;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -30,8 +28,15 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('ART-MEDIC')
+            ->sidebarCollapsibleOnDesktop()
+            ->navigationGroups([
+                'Клиника и персонал',
+                'Управление услугами',
+                'Маркетинг и пациенты',
+            ])
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#773232'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -39,10 +44,7 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
+            ->widgets([])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -156,6 +158,33 @@ class AdminPanelProvider extends PanelProvider
                                     releaseStuckResizes();
                                 }
                             });
+
+                            // Force-clear FilePond queue and errors immediately when trash hintAction is clicked
+                            document.addEventListener("click", function (e) {
+                                const clearBtn = e.target.closest("[data-clear-file-upload=\"true\"]");
+                                if (!clearBtn) {
+                                    return;
+                                }
+
+                                const field = clearBtn.closest(".fi-fo-field") || clearBtn.parentElement;
+                                const uploadEl = field ? field.querySelector(".fi-fo-file-upload") : null;
+                                if (!uploadEl || typeof window.Alpine === "undefined") {
+                                    return;
+                                }
+
+                                try {
+                                    const comp = window.Alpine.$data(uploadEl);
+                                    if (!comp) {
+                                        return;
+                                    }
+                                    comp.error = null;
+                                    if (comp.pond) {
+                                        comp.pond.removeFiles();
+                                    }
+                                } catch (_) {
+                                    // Server-side hintAction will still clear Livewire state
+                                }
+                            }, true);
                         });
                     </script>
                 ')

@@ -8,7 +8,6 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
@@ -63,6 +62,10 @@ class ServiceForm
                             RichEditor::make('description')
                                 ->label('Описание услуги')
                                 ->required()
+                                ->resizableImages()
+                                ->fileAttachmentsDisk('public')
+                                ->fileAttachmentsDirectory('services')
+                                ->helperText('Совет: кликните на изображение, чтобы изменить его размер за угловые маркеры или удалить клавишей Backspace/Delete.')
                                 ->columnSpanFull(),
 
                             TextInput::make('keywords')
@@ -71,12 +74,18 @@ class ServiceForm
                                 ->nullable()
                                 ->columnSpanFull(),
 
-                            Textarea::make('preparation')
+                            RichEditor::make('preparation')
                                 ->label('Подготовка к процедуре')
+                                ->resizableImages()
+                                ->fileAttachmentsDisk('public')
+                                ->fileAttachmentsDirectory('services')
                                 ->columnSpanFull(),
 
-                            Textarea::make('method')
+                            RichEditor::make('method')
                                 ->label('Способ проведения')
+                                ->resizableImages()
+                                ->fileAttachmentsDisk('public')
+                                ->fileAttachmentsDirectory('services')
                                 ->columnSpanFull(),
                         ]),
 

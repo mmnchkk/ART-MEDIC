@@ -31,6 +31,10 @@ class ClinicForm
                                 RichEditor::make('description')
                                     ->label('Описание клиники')
                                     ->required()
+                                    ->resizableImages()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('clinics')
+                                    ->helperText('Совет: кликните на изображение, чтобы изменить его размер за угловые маркеры или удалить клавишей Backspace/Delete.')
                                     ->columnSpanFull(),
 
                                 TextInput::make('count_study')
@@ -69,6 +73,9 @@ class ClinicForm
 
                                         RichEditor::make('description')
                                             ->label('Описание отделения')
+                                            ->resizableImages()
+                                            ->fileAttachmentsDisk('public')
+                                            ->fileAttachmentsDirectory('clinics')
                                             ->columnSpanFull(),
 
                                         Repeater::make('directions')

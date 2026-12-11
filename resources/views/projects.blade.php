@@ -27,49 +27,63 @@
             </div>
         </div>
 
-        <!-- Список проектов -->
+        <!-- Список проектов (стиль карточек из решения второй команды) -->
         <div class="projects-list">
             @forelse ($projects as $project)
                 @php
                     $coverImg = $project->images->first()?->image;
+                    $cleanShortDesc = trim(strip_tags(preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $project->short_desc), '<p><br><strong><em><b><i><ul><ol><li>'));
+                    $hasHtmlShort = $cleanShortDesc !== strip_tags($cleanShortDesc);
                 @endphp
-                <div class="project-card">
+                <article class="project-card" id="project-{{ $project->slug }}">
+                    <a href="{{ route('projects.show', $project->slug) }}" class="project-card-stretched-link" aria-label="{{ $project->name }}"></a>
+
                     <div class="project-card-image-col">
-                        <a href="{{ route('projects.show', $project->slug) }}">
-                            <img 
-                                src="{{ $coverImg ? asset('storage/' . $coverImg) : '/img/logo.svg' }}" 
-                                alt="{{ $project->name }}" 
-                                onerror="this.onerror=null; this.src='/img/logo.svg'; this.style.objectFit='contain'; this.style.padding='40px';"
-                            >
-                        </a>
+                        <img 
+                            src="{{ $coverImg ? asset('storage/' . $coverImg) : '/img/logo.svg' }}" 
+                            alt="{{ $project->name }}" 
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='/img/logo.svg'; this.style.objectFit='contain'; this.style.padding='40px';"
+                        >
                     </div>
+
                     <div class="project-card-content-col">
                         <div class="project-card-content-top">
                             <div class="project-card-meta-top">
                                 <span class="project-card-tag">Проекты</span>
-                                <a href="{{ route('projects.show', $project->slug) }}" class="project-card-arrow-icon" aria-label="Перейти к проекту">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9M17 7V15"></path></svg>
-                                </a>
+                                <span class="project-card-arrow-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9M17 7V15"></path></svg>
+                                </span>
                             </div>
+
                             <h2 class="project-card-title">
-                                <a href="{{ route('projects.show', $project->slug) }}" style="color: inherit; text-decoration: none;">
-                                    {{ $project->name }}
-                                </a>
+                                {{ $project->name }}
                             </h2>
-                            <div class="project-card-desc">
-                                {{ $project->short_desc }}
-                            </div>
+
+                            @if($cleanShortDesc !== '')
+                                <div class="project-card-desc rich-content">
+                                    @if($hasHtmlShort)
+                                        {!! $cleanShortDesc !!}
+                                    @else
+                                        {!! nl2br(e($cleanShortDesc)) !!}
+                                    @endif
+                                </div>
+                            @endif
+
                             <div class="project-card-btn-wrap">
-                                <a href="{{ route('projects.show', $project->slug) }}" class="project-card-btn">
+                                <span class="project-card-btn">
                                     Подробнее
-                                </a>
+                                </span>
                             </div>
                         </div>
-                        <div class="project-card-date">
-                            {{ $project->date ? \Carbon\Carbon::parse($project->date)->format('d.m.Y') : '' }}
-                        </div>
+
+                        @if($project->date)
+                            <div class="project-card-date">
+                                {{ \Carbon\Carbon::parse($project->date)->format('d.m.Y') }}
+                            </div>
+                        @endif
                     </div>
-                </div>
+                </article>
             @empty
                 <div class="services-empty-placeholder">
                     Список проектов пока пуст.

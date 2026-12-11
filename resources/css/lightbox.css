@@ -12,6 +12,7 @@
 .service-result-img,
 .news-detail-text img,
 .news-detail-image-wrapper img,
+.rich-content img,
 .project-gallery-slide,
 .project-gallery-slide img,
 .project-hero-wrapper img,
@@ -198,4 +199,32 @@
         max-width: 96vw;
         max-height: 80vh;
     }
+}
+
+/* Zoom badge indicator on result cards */
+.result-zoom-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(119, 50, 50, 0.85);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    opacity: 0.9;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    z-index: 3;
+}
+
+.home-results-card:hover .result-zoom-badge,
+.clinic-gallery-item:hover .result-zoom-badge,
+.service-result-card:hover .result-zoom-badge {
+    opacity: 1;
+    transform: scale(1.08);
+    background: #773232;
 }

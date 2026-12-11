@@ -5,6 +5,15 @@
     display: none !important;
 }
 
+:root {
+    --header-height: 144px;
+    --header-height-scrolled: 86px;
+}
+
+html {
+    scroll-padding-top: calc(var(--header-height-scrolled) + 20px);
+}
+
 html,
 body {
     margin: 0;
@@ -21,6 +30,7 @@ body {
 
 main {
     flex: 1 0 auto;
+    padding-top: var(--header-height);
 }
 
 *,
@@ -34,11 +44,25 @@ main {
    ========================================================================== */
 .header {
     width: 100%;
-    height: 144px;
-    background: #ffffff;
+    height: var(--header-height);
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid rgba(26, 29, 32, 0.06);
     font-family: Onest, sans-serif;
-    position: relative;
-    z-index: 100;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.header.header--scrolled {
+    height: var(--header-height-scrolled);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgba(119, 50, 50, 0.12);
+    box-shadow: 0 8px 28px rgba(26, 29, 32, 0.08);
 }
 
 .header-container {
@@ -85,6 +109,11 @@ main {
     width: 270px;
     height: auto;
     display: block;
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header.header--scrolled .logo-img {
+    width: 212px;
 }
 
 .navigation {
@@ -102,7 +131,7 @@ main {
 }
 
 .navigation a:hover {
-    color: #3a261d;
+    color: #773232;
 }
 
 .header-right {
@@ -162,6 +191,10 @@ main {
     margin-top: 2px;
 }
 
+.header.header--scrolled .header-time {
+    display: none;
+}
+
 .header-buttons {
     display: flex;
     align-items: center;
@@ -174,17 +207,21 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #3a261d;
+    background: #773232;
     color: #fff;
     font-size: 16px;
     font-family: OnestMedium, sans-serif;
     text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease, transform 0.1s ease, height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     box-sizing: border-box;
 }
 
+.header.header--scrolled .appointment-button {
+    height: 44px;
+}
+
 .appointment-button:hover {
-    background: #4d3327;
+    background: #5E2626;
 }
 
 .appointment-button:active {
@@ -282,7 +319,7 @@ main {
 }
 
 .drawer-link:hover {
-    color: #3a261d;
+    color: #37241B;
 }
 
 .drawer-accordion-btn {
@@ -321,22 +358,23 @@ main {
 
 .drawer-services-sublist a {
     font-size: 15px;
-    color: #5a4b43;
+    color: #5c4d44;
     text-decoration: none;
     font-family: Onest, sans-serif;
     transition: color 0.15s ease;
 }
 
 .drawer-services-sublist a:hover {
-    color: #3a261d;
+    color: #37241B;
 }
 
 /* ==========================================================================
    АДАПТИВ ШАПКИ: 1440px
    ========================================================================== */
 @media (max-width: 1600px) {
-    .header {
-        height: 124px;
+    :root {
+        --header-height: 124px;
+        --header-height-scrolled: 80px;
     }
 
     .header-container {
@@ -345,6 +383,10 @@ main {
 
     .logo-img {
         width: 240px;
+    }
+
+    .header.header--scrolled .logo-img {
+        width: 196px;
     }
 
     .navigation {
@@ -392,8 +434,9 @@ main {
    АДАПТИВ ШАПКИ: ДАЛЕЕ С МОДАЛКОЙ (< 1180px)
    ========================================================================== */
 @media (max-width: 1250px) {
-    .header {
-        height: 80px;
+    :root {
+        --header-height: 80px;
+        --header-height-scrolled: 68px;
     }
 
     .header-container {
@@ -415,6 +458,10 @@ main {
         width: 190px;
     }
 
+    .header.header--scrolled .logo-img {
+        width: 162px;
+    }
+
     .navigation {
         display: none;
     }
@@ -432,6 +479,10 @@ main {
         height: 42px;
         font-size: 14px;
     }
+
+    .header.header--scrolled .appointment-button {
+        height: 38px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -443,10 +494,18 @@ main {
         width: 165px;
     }
 
+    .header.header--scrolled .logo-img {
+        width: 144px;
+    }
+
     .appointment-button {
         width: 120px;
         height: 40px;
         font-size: 13.5px;
+    }
+
+    .header.header--scrolled .appointment-button {
+        height: 36px;
     }
 }
 
@@ -455,7 +514,7 @@ main {
    ========================================================================== */
 .footer {
     width: 100%;
-    background: #f4f6ff;
+    background: #F6F6F7;
     font-family: Onest, sans-serif;
     color: #37241B;
 }
@@ -467,7 +526,7 @@ main {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    column-gap: 60px;
+    column-gap: 40px;
     padding: 70px 100px 50px;
     box-sizing: border-box;
 }
@@ -553,6 +612,32 @@ i {
     opacity: 0.7;
 }
 
+.footer-official-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.footer-official-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #E8E8EA;
+    color: #1A1D20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-official-link:hover .footer-official-icon,
+a.footer-contact:hover .footer-contact-icon {
+    background: #773232;
+    color: #ffffff;
+}
+
 .footer-contacts {
     display: flex;
     flex-direction: column;
@@ -573,7 +658,7 @@ i {
     align-items: center;
     justify-content: center;
     border-radius: 30px;
-    background: #3a261d;
+    background: #773232;
     color: #fff;
     font-family: OnestMedium, sans-serif;
     font-size: 16px;
@@ -582,7 +667,7 @@ i {
 }
 
 .footer-appointment:hover {
-    background: #4d3327;
+    background: #5E2626;
 }
 
 .phone-button {
@@ -592,13 +677,13 @@ i {
     border-radius: 50%;
     align-items: center;
     justify-content: center;
-    background: #3a261d;
+    background: #773232;
     text-decoration: none;
     transition: background-color 0.2s ease;
 }
 
 .phone-button:hover {
-    background: #4d3327;
+    background: #5E2626;
 }
 
 .phone-icon {
@@ -613,12 +698,13 @@ i {
 }
 
 .footer-contact {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.35;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    gap: 10px;
     color: #37241B !important;
     text-decoration: none !important;
     outline: none;
@@ -654,7 +740,7 @@ a.footer-contact:focus {
     justify-content: center;
     padding: 16px 20px;
     box-sizing: border-box;
-    background: #3a261d;
+    background: #773232;
     color: #fff;
     font-size: 16px;
     letter-spacing: 0.05em;
@@ -667,7 +753,7 @@ a.footer-contact:focus {
 @media (max-width: 1600px) {
     .footer-container {
         padding: 60px 60px 45px;
-        column-gap: 36px;
+        column-gap: 24px;
     }
 
     .footer-brand .logo-img {
@@ -762,9 +848,16 @@ a.footer-contact:focus {
         height: 48px;
     }
 
-    /* Колонки навигации скрываются (перенесены в бургер-меню) */
+    /* Колонки навигации скрываются (перенесены в бургер-меню), официальные ссылки остаются */
     .footer-column {
         display: none;
+    }
+
+    .footer-column--official {
+        display: flex;
+        order: 4;
+        width: 100%;
+        margin-bottom: 24px;
     }
 
     /* 2. Контакты */
@@ -816,7 +909,7 @@ a.footer-contact:focus {
         width: 52px;
         height: 52px;
         border-radius: 50%;
-        background: #3a261d;
+        background: #773232;
         align-items: center;
         justify-content: center;
     }
@@ -828,7 +921,7 @@ a.footer-contact:focus {
 
     /* 4. Версия для слабовидящих */
     .footer-accessibility {
-        order: 4;
+        order: 5;
         margin-top: 0;
         margin-bottom: 22px;
         font-size: 17px;
@@ -838,7 +931,7 @@ a.footer-contact:focus {
 
     /* 5. Копирайт */
     .footer-copy {
-        order: 5;
+        order: 6;
         margin-top: 0;
         margin-bottom: 8px;
         font-size: 14.5px;

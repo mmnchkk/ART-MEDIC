@@ -40,6 +40,7 @@ class ReviewsTable
 
                 TextColumn::make('desc_story')
                     ->label('История')
+                    ->state(fn ($record): string => trim(preg_replace('/\s+/', ' ', strip_tags((string) $record->desc_story))))
                     ->limit(60)
                     ->wrap()
                     ->toggleable(),

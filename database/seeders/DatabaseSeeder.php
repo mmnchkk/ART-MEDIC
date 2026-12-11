@@ -12,6 +12,7 @@ use App\Models\Document;
 use App\Models\DocumentType;
 use App\Models\Education;
 use App\Models\FormatWork;
+use App\Models\HomePageSetting;
 use App\Models\Image;
 use App\Models\Mail;
 use App\Models\Parten;
@@ -75,8 +76,19 @@ $clinic = Clinic::firstOrCreate(
         'image' => 'clinics/hero_doctors.jpg',
         'count_study' => 42,
         'count_projects' => 18,
-        'count_reviews' => 245,
+        'count_reviews' => 99,
     ]
+);
+
+if ($clinic->count_reviews === 245) {
+    $clinic->update(['count_reviews' => 99]);
+}
+
+HomePageSetting::updateOrCreate(
+    ['id' => 1],
+    array_merge(HomePageSetting::defaultAttributes(), [
+        'hero_image' => $clinic->image ?: 'clinics/hero_doctors.jpg',
+    ])
 );
 
 $departmentsData = [['name' => 'Отделение пластической хирургии', 'description' => 'Хирургическая коррекция возрастных изменений лица и контуров тела с минимальным периодом реабилитации.', 'directions' => ['Пластика лица и шеи', 'Эстетическая блефаропластика', 'Ринопластика и септопластика', 'Маммопластика (увеличение, подтяжка, редукция)', 'Абдоминопластика и липосакция']], ['name' => 'Служба врачебной косметологии', 'description' => 'Современная аппаратная, лазерная и инъекционная косметология экспертного уровня.', 'directions' => ['Инъекционное омоложение и контурная пластика', 'Ботулинотерапия (Botox, Dysport, Релатокс, Ксеомин)', 'Аппаратный SMAS-лифтинг на аппарате Ultraformer III', 'Лазерное омоложение на аппарате Fotona SP Dynamis Pro', 'Коллагенотерапия (Linerase, Nithya, Karisma)']], ['name' => 'Отделение оториноларингологии', 'description' => 'Диагностика и высокотехнологичное эндоскопическое лечение заболеваний носа, глотки и уха.', 'directions' => ['Эндоскопическая септопластика перегородки носа', 'Радиоволновая вазотомия носовых раковин', 'Аденотомия и тонзиллотомия шейверным методом']], ['name' => 'Отделение флебологии', 'description' => 'Лазерное лечение варикозной болезни радиальным световодом без разрезов и наркоза.', 'directions' => ['Эндовазальная лазерная коагуляция вен (ЭВЛК)', 'Минифлебэктомия по Варади', 'Склеротерапия сосудистых сеточек']], ['name' => 'Отделение эстетической гинекологии', 'description' => 'Хирургическая и инъекционная коррекция для женского здоровья и уверенности в себе.', 'directions' => ['Лабиопластика (пластика половых губ)', 'Интимный филлинг и плазмолифтинг', 'Лазерное интимное омоложение Fotona IntimaLase']], ['name' => 'Поликлиническое отделение', 'description' => 'Многопрофильный амбулаторный прием специалистов: дерматовенеролог, невролог, терапевт-пульмонолог, УЗИ-диагностика.', 'directions' => ['Консультативный терапевтический прием', 'Неврология и рефлексотерапия', 'Дерматология и трихология', 'Ультразвуковая диагностика экспертного класса']]];
@@ -99,8 +111,17 @@ $contact = Contact::firstOrCreate(
         'adress' => 'г. Челябинск, пр. Ленина 12a',
         'schedule' => 'Пн-Сб: 09:00 - 20:00 | Вс: выходной',
         'sms' => 'Запись на консультацию и прием',
+        'dgis_api_key' => '2596746f-69ca-47f4-b661-215d46b31128',
+        'booking_url' => Contact::DEFAULT_BOOKING_URL,
     ]
 );
+
+if (empty($contact->dgis_api_key)) {
+    $contact->update(['dgis_api_key' => '2596746f-69ca-47f4-b661-215d46b31128']);
+}
+if (empty($contact->booking_url)) {
+    $contact->update(['booking_url' => Contact::DEFAULT_BOOKING_URL]);
+}
 
 $phonesData = [['phone' => '+7 (351) 775-19-18', 'description' => 'Многоканальный телефон — запись на консультацию и прием'], ['phone' => '+7 (351) 775-19-88', 'description' => 'Телефон горячей линии'], ['phone' => '+7 (912) 326-34-60', 'description' => 'Telegram, WhatsApp, SMS для записи и консультаций']];
 foreach ($phonesData as $phone) {

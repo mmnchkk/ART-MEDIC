@@ -63,7 +63,7 @@
                         <div class="home-specialist-info">
                             <h3 class="home-specialist-name">{{ $s->full_name }}</h3>
                             @if(!empty($s->description))
-                                <p class="home-specialist-desc">{{ $s->description }}</p>
+                                <p class="home-specialist-desc">{{ trim(strip_tags(html_entity_decode((string) $s->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}</p>
                             @endif
                         </div>
                     </a>

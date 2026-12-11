@@ -103,7 +103,7 @@
             const map = new mapgl.Map('map-container', {
                 center: [61.449142, 55.160836],
                 zoom: 17,
-                key: '2596746f-69ca-47f4-b661-215d46b31128',
+                key: @json($contact?->dgis_api_key ?: '2596746f-69ca-47f4-b661-215d46b31128'),
             });
 
             const marker = new mapgl.Marker(map, {

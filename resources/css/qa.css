@@ -62,7 +62,7 @@
     font-weight: 600;
     display: flex;
     align-items: flex-start;
-    color: #92B5DF;
+    color: #906365;
     margin: 0;
 }
 
@@ -90,7 +90,7 @@
 }
 
 .qa-item {
-    background-color: #F6F8FA;
+    background-color: #F6F6F7;
     border-radius: 1rem;
     overflow: hidden;
 }

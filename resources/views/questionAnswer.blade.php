@@ -37,7 +37,12 @@
                     </button>
                     <div x-show="active === {{ $index }}" x-collapse>
                         <div class="qa-item-content">
-                            <p class="qa-item-answer">{{ $quesAns->answer }}</p>
+                            @php
+                                $cleanAnswer = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $quesAns->answer);
+                            @endphp
+                            <div class="qa-item-answer rich-content">
+                                {!! $cleanAnswer !== strip_tags($cleanAnswer) ? $cleanAnswer : nl2br(e($cleanAnswer)) !!}
+                            </div>
                         </div>
                     </div>
                 </div>

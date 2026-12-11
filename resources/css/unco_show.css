@@ -69,7 +69,7 @@
 
 .news-show-date {
     font-size: 15px;
-    color: #92B5DF;
+    color: #906365;
     font-weight: 500;
 }
 
@@ -97,7 +97,7 @@
 .news-show-image {
     border-radius: 20px;
     overflow: hidden;
-    background-color: #F5F8FC;
+    background-color: #F6F6F7;
 }
 
 .news-show-image img {
@@ -159,7 +159,7 @@
 .news-show-related-title {
     font-size: 28px;
     font-weight: 600;
-    color: #92B5DF;
+    color: #906365;
     margin: 0 0 2rem 0;
 }
 
@@ -183,7 +183,7 @@
 
 /* Card (shared with unco.css, duplicated for unco_show.css) */
 .news-card {
-    background-color: #F6F8FA;
+    background-color: #F6F6F7;
     border-radius: 20px;
     padding: 18px;
     display: flex;
@@ -219,7 +219,7 @@
     aspect-ratio: 4 / 3;
     border-radius: 12px;
     overflow: hidden;
-    background-color: #E8EEF5;
+    background-color: #E8E8EA;
 }
 
 .news-card-img-wrapper img {
@@ -244,7 +244,7 @@
 
 .news-card-date {
     font-size: 14px;
-    color: #92B5DF;
+    color: #906365;
 }
 
 /* Mobile */

@@ -20,7 +20,7 @@ class ServiceCategoryResource extends Resource
     protected static ?string $model = ServiceCategory::class;
 
     protected static string|UnitEnum|null $navigationGroup = 'Управление услугами';
-    protected static ?string $navigationLabel = 'Разделы конкртеных услуг';
+    protected static ?string $navigationLabel = 'Разделы конкретных услуг';
     protected static ?int $navigationSort = 3;
 
     protected static ?string $modelLabel = 'Раздел конкретной услуги';

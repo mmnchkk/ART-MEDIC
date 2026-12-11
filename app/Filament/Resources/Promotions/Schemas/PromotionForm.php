@@ -59,6 +59,10 @@ class PromotionForm
                             RichEditor::make('description')
                                 ->label('Описание акции')
                                 ->required()
+                                ->resizableImages()
+                                ->fileAttachmentsDisk('public')
+                                ->fileAttachmentsDirectory('promotions')
+                                ->helperText('Совет: кликните на изображение, чтобы изменить его размер за угловые маркеры или удалить клавишей Backspace/Delete.')
                                 ->columnSpanFull(),
 
                             TextInput::make('keywords')

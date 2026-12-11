@@ -49,7 +49,10 @@
                     <div class="service-card-body">
                         <h2 class="service-card-title">{{ $item->name }}</h2>
                         @if(!empty($item->description))
-                            <div class="service-card-desc">{{ trim(preg_replace("/[\r\n]{3,}/", "\n\n", $item->description)) }}</div>
+                            @php
+                                $plainItemDesc = trim(preg_replace("/[\r\n]{3,}/", "\n\n", strip_tags(html_entity_decode((string) $item->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))));
+                            @endphp
+                            <div class="service-card-desc">{{ $plainItemDesc }}</div>
                         @endif
                     </div>
                 </a>

@@ -6,7 +6,7 @@
     <x-slot:title>
         {{ !empty($section?->name) ? $section->name . ' | Арт-Медика' : 'Услуги | Арт-Медика' }}
     </x-slot:title>
-    <x-slot:description>{{ strip_tags($section?->description) }}</x-slot:description>
+    <x-slot:description>{{ trim(strip_tags(html_entity_decode((string) $section?->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}</x-slot:description>
     <x-slot:keywords>{{ $section?->keywords }}</x-slot:keywords>
 
     <div class="services-categories-page">

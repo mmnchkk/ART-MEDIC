@@ -4,7 +4,7 @@ namespace App\Filament\Resources\QuestionAnswers\Schemas;
 
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -26,11 +26,14 @@ class QuestionAnswerForm
                                     ->required()
                                     ->maxLength(255),
 
-                                Textarea::make('answer')
+                                RichEditor::make('answer')
                                     ->label('Ответ')
                                     ->placeholder('Подробный ответ на вопрос...')
-                                    ->rows(4)
-                                    ->required(),
+                                    ->resizableImages()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('qa')
+                                    ->required()
+                                    ->columnSpanFull(),
                             ]),
                     ])
                     ->columnSpanFull(),

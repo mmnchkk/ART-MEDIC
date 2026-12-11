@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Reviews\Schemas;
 use Filament\Forms\Components\DatePicker;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -54,17 +54,21 @@ class ReviewForm
                             ->description('Детальная история приема и впечатления пациента')
                             ->icon('heroicon-o-chat-bubble-bottom-center-text')
                             ->schema([
-                                Textarea::make('desc_story')
+                                RichEditor::make('desc_story')
                                     ->label('История пациента')
                                     ->placeholder('Подробный рассказ пациента о посещении клиники...')
-                                    ->rows(4)
+                                    ->resizableImages()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('reviews')
                                     ->required()
                                     ->columnSpanFull(),
 
-                                Textarea::make('desc_like')
+                                RichEditor::make('desc_like')
                                     ->label('Понравилось')
                                     ->placeholder('Что именно понравилось пациенту больше всего...')
-                                    ->rows(3)
+                                    ->resizableImages()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('reviews')
                                     ->required()
                                     ->columnSpanFull(),
                             ]),

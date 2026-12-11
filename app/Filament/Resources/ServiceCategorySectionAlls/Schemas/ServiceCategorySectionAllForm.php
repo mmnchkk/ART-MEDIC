@@ -8,7 +8,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\FileUpload;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -53,8 +53,11 @@ class ServiceCategorySectionAllForm
                                 ->directory('categories/section-alls')
                                 ->columnSpanFull(),
 
-                            Textarea::make('description')
+                            RichEditor::make('description')
                                 ->label('Описание')
+                                ->resizableImages()
+                                ->fileAttachmentsDisk('public')
+                                ->fileAttachmentsDirectory('categories/section-alls')
                                 ->columnSpanFull(),
 
                             TextInput::make('keywords')

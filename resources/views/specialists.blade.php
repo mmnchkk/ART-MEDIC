@@ -75,7 +75,7 @@
                         <div class="specialist-card-body">
                             <h2 class="specialist-card-name">{{ $specialist->full_name }}</h2>
                             <p class="specialist-card-desc">
-                                {{ $specialist->description }}
+                                {{ trim(strip_tags(html_entity_decode((string) $specialist->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}
                             </p>
                         </div>
                     </div>

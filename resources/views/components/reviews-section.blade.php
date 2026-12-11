@@ -39,15 +39,25 @@
 
                     <div class="review-content">
                         @if(!empty($review->desc_story))
+                            @php
+                                $cleanStory = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $review->desc_story);
+                            @endphp
                             <div class="review-section">
                                 <h4>История пациента</h4>
-                                <p>{{ $review->desc_story }}</p>
+                                <div class="rich-content">
+                                    {!! $cleanStory !== strip_tags($cleanStory) ? $cleanStory : nl2br(e($cleanStory)) !!}
+                                </div>
                             </div>
                         @endif
                         @if(!empty($review->desc_like))
+                            @php
+                                $cleanLike = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $review->desc_like);
+                            @endphp
                             <div class="review-section">
                                 <h4>Понравилось</h4>
-                                <p>{{ $review->desc_like }}</p>
+                                <div class="rich-content">
+                                    {!! $cleanLike !== strip_tags($cleanLike) ? $cleanLike : nl2br(e($cleanLike)) !!}
+                                </div>
                             </div>
                         @endif
                     </div>

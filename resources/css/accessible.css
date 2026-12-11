@@ -24,26 +24,24 @@
 
 /* Карточка панели — компактная полоса */
 .a11y-panel-inner {
-    background: rgba(22, 22, 28, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    padding: 6px 10px;
-    box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.5),
-        0 2px 8px rgba(0, 0, 0, 0.3);
+    background: #F6F6F7;
+    border: 1px solid #E8E8EA;
+    border-radius: 24px;
+    padding: 8px 14px;
+    box-shadow: 0 6px 20px rgba(26, 29, 32, 0.1);
     display: flex;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
     white-space: nowrap;
 }
 
 /* Разделители между блоками */
 .a11y-divider {
     width: 1px;
-    height: 22px;
-    background: rgba(255, 255, 255, 0.12);
+    height: 24px;
+    background: #E0E0E3;
     flex-shrink: 0;
 }
 
@@ -56,11 +54,9 @@
 
 .a11y-group-label {
     font-family: Onest, sans-serif;
-    font-size: 11px !important;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.45);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 13px !important;
+    font-weight: 500;
+    color: #6B6B70;
     user-select: none;
 }
 
@@ -73,14 +69,14 @@
 
 /* Кнопки цветовых схем (круглые) */
 .a11y-color-btn {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     border-radius: 50%;
     border: 2px solid transparent;
-    background: rgba(255, 255, 255, 0.06);
+    background: transparent;
     cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: border-color 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -88,13 +84,11 @@
 }
 
 .a11y-color-btn:hover {
-    transform: scale(1.15);
+    border-color: #906365;
 }
 
 .a11y-color-btn.a11y-active {
-    border-color: #ffffff;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
-    transform: scale(1.1);
+    border-color: #773232;
 }
 
 .a11y-color-swatch {
@@ -102,51 +96,45 @@
     height: 16px;
     border-radius: 50%;
     display: block;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(26, 29, 32, 0.25);
 }
 
-.a11y-swatch-none   { background: linear-gradient(135deg, #444 50%, #aaa 50%); }
-.a11y-swatch-dark   { background: #111111; border-color: rgba(255, 255, 255, 0.5); }
-.a11y-swatch-light  { background: #ffffff; border-color: rgba(0, 0, 0, 0.3); }
+.a11y-swatch-none   { background: linear-gradient(135deg, #773232 50%, #F6F6F7 50%); }
+.a11y-swatch-dark   { background: #111111; }
+.a11y-swatch-light  { background: #ffffff; }
 .a11y-swatch-yellow { background: linear-gradient(135deg, #111100 50%, #FFD700 50%); }
 .a11y-swatch-blue   { background: linear-gradient(135deg, #001028 50%, #9ecbff 50%); }
 
 /* Кнопки размера шрифта и тоглы */
 .a11y-size-btn,
 .a11y-toggle-btn {
-    height: 26px;
-    min-width: 28px;
-    padding: 0 6px;
-    border-radius: 8px;
-    border: 1.5px solid transparent;
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.7);
+    height: 32px;
+    min-width: 38px;
+    padding: 0 12px;
+    border-radius: 30px;
+    border: none;
+    background: #E8E8EA;
+    color: #1A1D20;
     font-family: Onest, sans-serif;
-    font-size: 11px !important;
-    font-weight: 700;
+    font-size: 13px !important;
+    font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .a11y-size-btn:hover,
 .a11y-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
+    background: #D9C7C8;
+    color: #5E2626;
 }
 
-.a11y-size-btn.a11y-active {
-    border-color: #ffffff;
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-}
-
+.a11y-size-btn.a11y-active,
 .a11y-toggle-btn.a11y-active {
-    border-color: #92B5DF;
-    background: rgba(146, 181, 223, 0.2);
-    color: #92B5DF;
+    background: #773232;
+    color: #ffffff;
 }
 
 .a11y-toggle-btn svg {
@@ -158,71 +146,160 @@
 .a11y-close-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    height: 26px;
-    padding: 0 8px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 100, 100, 0.35);
-    background: rgba(255, 60, 60, 0.12);
-    color: #ff9898;
+    gap: 6px;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 30px;
+    border: none;
+    background: #773232;
+    color: #ffffff;
     font-family: Onest, sans-serif;
-    font-size: 11px !important;
+    font-size: 13px !important;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.2s ease;
     flex-shrink: 0;
 }
 
 .a11y-close-btn:hover {
-    background: rgba(255, 60, 60, 0.25);
-    border-color: rgba(255, 100, 100, 0.6);
-    color: #ffb5b5;
+    background: #5E2626;
+}
+
+/* Кнопка раскрытия панели — только на мобильных */
+.a11y-expand-btn {
+    display: none;
 }
 
 /* =========================================
-   Адаптив панели для мобильных
+   Адаптив панели для мобильных:
+   свёрнута в узкую полосу, настройки раскрываются по кнопке
    ========================================= */
 @media (max-width: 640px) {
+    body.accessible {
+        padding-bottom: 72px;
+    }
+
     .a11y-panel {
-        bottom: 10px;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        width: auto;
+        max-width: none;
+        transform: translateY(calc(100% + 24px));
+    }
+
+    .a11y-panel--visible {
+        transform: translateY(0);
     }
 
     .a11y-panel-inner {
-        padding: 6px 8px;
-        gap: 6px;
-        border-radius: 12px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 6px;
+        gap: 8px;
+        border-radius: 30px;
+        max-height: 70vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
-    .a11y-group-label {
-        display: none; /* Скрываем подписи на мобильных */
+    /* Свёрнутое состояние: только «Настройки» и «Выход» */
+    .a11y-panel:not(.a11y-panel--open) .a11y-group,
+    .a11y-panel:not(.a11y-panel--open) .a11y-divider {
+        display: none;
     }
 
-    .a11y-divider {
-        height: 18px;
+    .a11y-expand-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex: 1;
+        height: 44px;
+        padding: 0 16px;
+        border: none;
+        border-radius: 30px;
+        background: #E8E8EA;
+        color: #1A1D20;
+        font-family: Onest, sans-serif;
+        font-size: 15px !important;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .a11y-expand-btn svg {
+        transition: transform 0.2s ease;
+    }
+
+    .a11y-panel--open .a11y-expand-btn svg {
+        transform: rotate(180deg);
+    }
+
+    .a11y-close-btn {
+        height: 44px;
+        padding: 0 18px;
+        font-size: 15px !important;
+    }
+
+    /* Раскрытое состояние: панель — нижний лист, группы друг под другом */
+    .a11y-panel--open .a11y-panel-inner {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 24px;
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .a11y-panel--open .a11y-expand-btn {
+        order: 10;
+        flex: none;
+    }
+
+    .a11y-panel--open .a11y-close-btn {
+        order: 11;
+        justify-content: center;
+    }
+
+    .a11y-panel--open .a11y-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        order: 1;
+    }
+
+    .a11y-panel--open .a11y-divider {
+        display: block;
+        width: 100%;
+        height: 1px;
+        order: 1;
+    }
+
+    .a11y-panel--open .a11y-group-label {
+        display: block;
+        font-size: 14px !important;
+    }
+
+    .a11y-panel--open .a11y-btn-row {
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
     .a11y-color-btn {
-        width: 22px;
-        height: 22px;
+        width: 44px;
+        height: 44px;
     }
 
     .a11y-color-swatch {
-        width: 14px;
-        height: 14px;
+        width: 24px;
+        height: 24px;
     }
 
     .a11y-size-btn,
     .a11y-toggle-btn {
-        height: 24px;
-        min-width: 24px;
-        padding: 0 4px;
-        font-size: 10px !important;
-    }
-
-    .a11y-close-btn {
-        height: 24px;
-        padding: 0 6px;
-        font-size: 10px !important;
+        height: 44px;
+        min-width: 48px;
+        padding: 0 16px;
+        font-size: 15px !important;
     }
 }
 
@@ -293,25 +370,35 @@ body.accessible.a11y-blue h1, body.accessible.a11y-blue h2, body.accessible.a11y
 body.accessible {
     font-size: 18px !important;
     line-height: 1.75 !important;
-    font-family: Arial, sans-serif !important;
+    font-family: Onest, Arial, sans-serif !important;
 }
 body.accessible *:not(.a11y-panel):not(.a11y-panel *) {
     background-image: none !important;
     box-shadow: none !important;
     text-shadow: none !important;
 }
+/* Градиенты и тени на псевдоэлементах (::before / ::after) тоже убираем */
+body.accessible *:not(.a11y-panel):not(.a11y-panel *)::before,
+body.accessible *:not(.a11y-panel):not(.a11y-panel *)::after {
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+/* Псевдоэлементы-накладки (затемнения под текстом) скрываем целиком */
+body.accessible .home-service-card::after,
+body.accessible .hero::before,
+body.accessible .hero::after {
+    display: none !important;
+}
 body.accessible img:not(.a11y-panel *) {
     filter: grayscale(50%) contrast(1.1) !important;
     border-radius: 4px !important;
 }
 
-/* --- Размер шрифта (не затрагивает панель управления) --- */
+/* --- Размер: масштаб всей страницы (как зум браузера, иерархия заголовков сохраняется) --- */
 body.accessible.a11y-font-md { font-size: 18px !important; }
-body.accessible.a11y-font-lg { font-size: 22px !important; }
-body.accessible.a11y-font-xl { font-size: 26px !important; }
-
-body.accessible.a11y-font-lg *:not(.a11y-panel):not(.a11y-panel *) { font-size: inherit !important; }
-body.accessible.a11y-font-xl *:not(.a11y-panel):not(.a11y-panel *) { font-size: inherit !important; }
+body.accessible.a11y-font-lg > *:not(.a11y-panel):not(script):not(.skip-link) { zoom: 1.25; }
+body.accessible.a11y-font-xl > *:not(.a11y-panel):not(script):not(.skip-link) { zoom: 1.6; }
 
 /* Фиксируем свойства внутри самой панели */
 .a11y-panel,
@@ -341,4 +428,102 @@ body.accessible.a11y-no-images [class*="-image"],
 body.accessible.a11y-no-images [class*="-img"],
 body.accessible.a11y-no-images [class*="-photo"] {
     display: none !important;
+}
+
+
+/* ==========================================================================
+   РЕАЛЬНАЯ ПОМОЩЬ: навигация, фокус, контраст, анимация, озвучивание
+   ========================================================================== */
+
+/* Ссылка «Перейти к содержимому» для клавиатуры и экранных дикторов */
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 10000;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: #773232;
+    color: #ffffff !important;
+    font-family: Onest, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Панель не перекрывает конец страницы */
+body.accessible {
+    padding-bottom: 110px;
+}
+
+/* Всегда видимый фокус клавиатуры */
+body.accessible a:focus-visible,
+body.accessible button:focus-visible,
+body.accessible input:focus-visible,
+body.accessible select:focus-visible,
+body.accessible textarea:focus-visible,
+body.accessible [tabindex]:focus-visible {
+    outline: 4px solid #773232 !important;
+    outline-offset: 3px !important;
+    border-radius: 4px;
+}
+body.accessible.a11y-dark a:focus-visible,
+body.accessible.a11y-dark button:focus-visible,
+body.accessible.a11y-dark input:focus-visible { outline-color: #ffffff !important; }
+body.accessible.a11y-yellow a:focus-visible,
+body.accessible.a11y-yellow button:focus-visible,
+body.accessible.a11y-yellow input:focus-visible { outline-color: #FFD700 !important; }
+body.accessible.a11y-blue a:focus-visible,
+body.accessible.a11y-blue button:focus-visible,
+body.accessible.a11y-blue input:focus-visible { outline-color: #80c8ff !important; }
+
+/* Ссылки всегда подчёркнуты, чтобы отличаться от текста не только цветом */
+body.accessible a {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px !important;
+}
+
+/* Тонкие границы только у полей ввода и основных кнопок */
+body.accessible main input,
+body.accessible main select,
+body.accessible main textarea,
+body.accessible .header-appointment,
+body.accessible .footer-appointment,
+body.accessible .home-services-accordion-btn {
+    border: 1px solid currentColor !important;
+}
+
+/* Выдвижное меню и модальные окна остаются читаемыми в цветовых схемах */
+body.accessible.a11y-dark .mobile-menu-drawer { background: #111111 !important; }
+body.accessible.a11y-light .mobile-menu-drawer { background: #ffffff !important; }
+body.accessible.a11y-yellow .mobile-menu-drawer { background: #111100 !important; }
+body.accessible.a11y-blue .mobile-menu-drawer { background: #001028 !important; }
+
+/* Без анимации и плавной прокрутки */
+body.accessible.a11y-no-motion *,
+body.accessible.a11y-no-motion *::before,
+body.accessible.a11y-no-motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+/* Текстовые кнопки панели (озвучивание, сброс и др.) */
+.a11y-toggle-btn--text {
+    gap: 6px;
+}
+
+.a11y-toggle-btn[hidden] {
+    display: none !important;
+}
+
+.a11y-btn-row--wrap {
+    flex-wrap: wrap;
 }

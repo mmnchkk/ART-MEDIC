@@ -102,7 +102,7 @@
     font-size: 40px;
     line-height: 52px;
     font-weight: 500;
-    color: #91B5D5;
+    color: #906365;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -125,7 +125,7 @@
     min-height: 380px;
     border-radius: 20px;
     overflow: hidden;
-    background: #F4F7FF;
+    background: #F6F6F7;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
@@ -143,7 +143,7 @@
     justify-content: center;
     width: 100%;
     height: 52px;
-    background: #37241B;
+    background: #773232;
     color: #ffffff;
     border-radius: 100px;
     font-family: "OnestMedium", sans-serif;
@@ -213,7 +213,7 @@
 }
 
 .spec-stat-card {
-    background: #F4F7FF;
+    background: #F6F6F7;
     border-radius: 16px;
     padding: 24px 20px;
     display: flex;
@@ -249,7 +249,7 @@
    НАПРАВЛЕНИЕ ДЕЯТЕЛЬНОСТИ (СТИЛЬ .clinic-departments С МАРКЕРОМ-СТРЕЛОЧКОЙ)
    ========================================================================== */
 .spec-directions-box {
-    background: #F4F7FF;
+    background: #F6F6F7;
     border-radius: 20px;
     padding: 35px 40px;
     box-sizing: border-box;
@@ -311,7 +311,7 @@
 }
 
 .doc-section {
-    background-color: #F4F7FF;
+    background-color: #F6F6F7;
     border-radius: 1rem;
     overflow: hidden;
 }
@@ -332,7 +332,7 @@
 }
 
 .doc-section-btn:hover {
-    background-color: rgba(230, 235, 250, 0.4);
+    background-color: rgba(232, 232, 234, 0.4);
 }
 
 .doc-section-btn:focus {
@@ -451,7 +451,7 @@
     font-family: "OnestMedium", sans-serif;
     font-size: 40px;
     font-weight: 500;
-    color: #91B5D5;
+    color: #906365;
     margin: 0;
     display: flex;
     align-items: center;
@@ -463,7 +463,7 @@
     height: 32px;
     margin-left: 0.75rem;
     stroke-width: 2.5;
-    color: #91B5D5;
+    color: #906365;
     flex-shrink: 0;
     margin-top: 5px;
 }
@@ -531,7 +531,7 @@
     padding: 0.65rem 1.35rem;
     border-radius: 9999px;
     border: none;
-    background: #F4F7FF;
+    background: #F6F6F7;
     font-family: "Onest", sans-serif;
     font-size: 15px;
     font-weight: 500;
@@ -543,45 +543,53 @@
 }
 
 .clinic-filter:hover {
-    background: #e6ebfa;
+    background: #ECECEE;
     color: #000000;
 }
 
 .clinic-filter.active {
-    background: #37241B;
+    background: #773232;
     color: #ffffff;
     font-family: "OnestMedium", sans-serif;
 }
 
-/* Галерея с размытием (filter: blur(12px)) как в clinic */
+/* Галерея результатов операций */
 .clinic-gallery {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
 }
 
-@media (min-width: 640px) {
-    .clinic-gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-    }
+.clinic-gallery::-webkit-scrollbar {
+    display: none;
 }
 
 @media (min-width: 1024px) {
     .clinic-gallery {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
+        gap: 1.25rem;
     }
 }
 
 .clinic-gallery-item {
-    cursor: pointer;
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    cursor: zoom-in;
     overflow: hidden;
-    border-radius: 20px;
-    aspect-ratio: 4 / 3;
+    border-radius: 18px;
     position: relative;
-    background: #F4F7FF;
+    background: #F6F6F7;
     isolation: isolate;
+    scroll-snap-align: start;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -592,12 +600,32 @@
 
 .clinic-gallery-item img {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    width: auto;
+    max-height: 280px;
+    max-width: calc(100vw - 2rem);
+    object-fit: contain;
     filter: blur(12px);
-    transform: scale(1.1);
-    transition: filter 0.4s ease, transform 0.4s ease;
+    transform: scale(1.06);
+    transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+@media (min-width: 640px) {
+    .clinic-gallery-item img {
+        height: 290px;
+        width: auto;
+        max-height: none;
+        max-width: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .clinic-gallery-item img {
+        height: 360px;
+        width: auto;
+        max-height: none;
+        max-width: none;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -624,7 +652,7 @@
     width: 52px;
     height: 52px;
     border-radius: 8px;
-    background: #37241B;
+    background: #773232;
     border: none;
     cursor: pointer;
     transition: opacity 0.2s ease, transform 0.2s ease;

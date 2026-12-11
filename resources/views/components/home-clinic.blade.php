@@ -41,9 +41,12 @@
             </div>
 
             <div class="home-clinic-info">
-                <div class="home-clinic-text">
+                <div class="home-clinic-text rich-content">
                     @if(!empty($clinic?->description))
-                        {!! $clinic->description !!}
+                        @php
+                            $cleanHomeClinicDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $clinic->description);
+                        @endphp
+                        {!! $cleanHomeClinicDesc !== strip_tags($cleanHomeClinicDesc) ? $cleanHomeClinicDesc : nl2br(e($cleanHomeClinicDesc)) !!}
                     @else
                         <p>Центр «Арт-Медика» — партнер ЮУГМУ, клиническая база «Межрегионального центра непрерывного медицинского и фармацевтического образования» (г. Москва). Наша клиника является участником международных проектов в направлении "Пластическая хирургия и косметология".</p>
                         <p>Качество результата обеспечивает инновационное высокотехнологичное хирургическое, эндоскопическое и лазерное оборудование.</p>

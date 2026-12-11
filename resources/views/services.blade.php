@@ -68,9 +68,12 @@
                     </svg>
                 </h1>
 
-                <div class="service-header-desc">
+                <div class="service-header-desc rich-content">
                     @if(!empty($service->description))
-                        {!! strip_tags(preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', $service->description), '<p><a><br><ul><ol><li><strong><em><b><i><h2><h3><h4><span><div>') !!}
+                        @php
+                            $cleanSvcDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $service->description);
+                        @endphp
+                        {!! $cleanSvcDesc !== strip_tags($cleanSvcDesc) ? $cleanSvcDesc : nl2br(e($cleanSvcDesc)) !!}
                     @else
                         <p class="service-empty-text">Описание услуги готовится к публикации.</p>
                     @endif
@@ -133,9 +136,12 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9M17 7V15"></path>
                     </svg>
                 </h2>
-                <div class="service-split-text" style="width: 100%;">
+                <div class="service-split-text rich-content" style="width: 100%;">
                     @if(!empty($service->preparation))
-                        {!! nl2br(e($service->preparation)) !!}
+                        @php
+                            $cleanPrep = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $service->preparation);
+                        @endphp
+                        {!! $cleanPrep !== strip_tags($cleanPrep) ? $cleanPrep : nl2br(e($cleanPrep)) !!}
                     @else
                         <p class="service-empty-text">Подробные рекомендации по подготовке к операции уточняются.</p>
                     @endif
@@ -173,9 +179,12 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9M17 7V15"></path>
                     </svg>
                 </h2>
-                <div class="service-split-text" style="width: 100%;">
+                <div class="service-split-text rich-content" style="width: 100%;">
                     @if(!empty($service->method))
-                        {!! nl2br(e($service->method)) !!}
+                        @php
+                            $cleanMethod = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $service->method);
+                        @endphp
+                        {!! $cleanMethod !== strip_tags($cleanMethod) ? $cleanMethod : nl2br(e($cleanMethod)) !!}
                     @else
                         <p class="service-empty-text">Информация о методике и ходе процедуры готовится к публикации.</p>
                     @endif
@@ -185,58 +194,78 @@
             <!-- Результаты процедуры -->
             @php
                 $hasResults = $service->results && $service->results->isNotEmpty();
-                $resultsCount = $hasResults ? $service->results->count() : 0;
-                $hasSlider = $resultsCount > 4;
             @endphp
 
-            <div class="service-results-section" 
-                 @if($hasSlider)
+            <div class="service-results-section"
+                 @if($hasResults)
                      x-data="{
+                         needsScroll: false,
                          canScrollPrev: false,
-                         canScrollNext: true,
+                         canScrollNext: false,
                          checkScroll() {
                              const track = this.$refs.resultsTrack;
                              if (!track) return;
-                             this.canScrollPrev = track.scrollLeft > 10;
-                             this.canScrollNext = track.scrollLeft < track.scrollWidth - track.clientWidth - 10;
+                             const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                             this.needsScroll = maxScroll > 4;
+                             this.canScrollPrev = track.scrollLeft > 4;
+                             this.canScrollNext = track.scrollLeft < maxScroll - 4;
                          },
                          scrollPrev() {
                              const track = this.$refs.resultsTrack;
-                             track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+                             if (track) track.scrollBy({ left: -Math.max(track.clientWidth * 0.65, 300), behavior: 'smooth' });
                          },
                          scrollNext() {
                              const track = this.$refs.resultsTrack;
-                             track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+                             if (track) track.scrollBy({ left: Math.max(track.clientWidth * 0.65, 300), behavior: 'smooth' });
                          }
-                     }" 
-                     x-init="$nextTick(() => checkScroll())"
+                     }"
+                     x-init="$nextTick(() => {
+                         checkScroll();
+                         const track = $refs.resultsTrack;
+                         if (track) {
+                             track.querySelectorAll('img').forEach(img => {
+                                 if (!img.complete) img.addEventListener('load', () => checkScroll());
+                             });
+                             if (typeof ResizeObserver !== 'undefined') {
+                                 new ResizeObserver(() => checkScroll()).observe(track);
+                             }
+                         }
+                         window.addEventListener('resize', () => checkScroll());
+                     })"
                  @endif
             >
                 <h2 class="service-section-title">Результаты процедуры</h2>
                 @if($hasResults)
-                    <div class="service-results-grid {{ $hasSlider ? 'is-slider' : 'is-grid' }}"
-                         @if($hasSlider) x-ref="resultsTrack" @scroll.debounce.50ms="checkScroll()" @endif>
+                    <div class="service-results-grid is-slider"
+                         x-ref="resultsTrack"
+                         @scroll.passive="checkScroll()">
                         @foreach($service->results as $result)
                             <div class="service-result-card">
                                 <img src="{{ asset('storage/' . $result->image) }}" alt="Результат процедуры" class="service-result-img" loading="lazy">
+                                <span class="result-zoom-badge" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                                    </svg>
+                                </span>
                             </div>
                         @endforeach
                     </div>
 
-                    @if($hasSlider)
-                        <div class="service-results-pagination">
-                            <button type="button" class="pagination-arrow" @click="scrollPrev" :disabled="!canScrollPrev" aria-label="Назад">
-                                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                            </button>
-                            <button type="button" class="pagination-arrow" @click="scrollNext" :disabled="!canScrollNext" aria-label="Вперед">
-                                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </button>
-                        </div>
-                    @endif
+                    <div class="service-results-pagination" x-show="needsScroll" x-cloak>
+                        <button type="button" class="pagination-arrow" @click="scrollPrev" :disabled="!canScrollPrev" :style="!canScrollPrev ? 'opacity:0.35;cursor:not-allowed' : ''" aria-label="Назад">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="pagination-arrow" @click="scrollNext" :disabled="!canScrollNext" :style="!canScrollNext ? 'opacity:0.35;cursor:not-allowed' : ''" aria-label="Вперед">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
                 @else
                     <p class="service-empty-placeholder">Фотографии результатов процедуры скоро будут добавлены.</p>
                 @endif
@@ -284,7 +313,7 @@
                                     <div class="specialist-card-body">
                                         <h2 class="specialist-card-name">{{ $specialist->full_name }}</h2>
                                         <p class="specialist-card-desc">
-                                            {{ $specialist->description }}
+                                            {{ trim(strip_tags(html_entity_decode((string) $specialist->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}
                                         </p>
                                     </div>
                                 </div>

@@ -191,8 +191,8 @@ export function initLightbox() {
         const cardSelector = '.home-results-card, .clinic-gallery-item, .service-result-card, .project-gallery-slide';
         const clickedCard = e.target.closest(cardSelector);
 
-        // 2. Check for content images (Новости, проекты, акции, data-preview)
-        const imgSelector = '.news-detail-text img, .news-detail-image-wrapper img, .project-hero-wrapper img, .promotions-detail-image-box img, .promotions-detail-text img, [data-preview], [data-zoom], .zoomable-img';
+        // 2. Check for content images (Новости, проекты, акции, rich-content, data-preview)
+        const imgSelector = '.news-detail-text img, .news-detail-image-wrapper img, .rich-content img, .project-hero-wrapper img, .promotions-detail-image-box img, .promotions-detail-text img, [data-preview], [data-zoom], .zoomable-img';
         const clickedContentImg = e.target.closest(imgSelector);
 
         if (!clickedCard && !clickedContentImg) return;
@@ -224,7 +224,7 @@ export function initLightbox() {
 
         // Detect if this image belongs to a gallery
         const galleryContainer = (clickedCard || targetImg)?.closest(
-            '.home-results-gallery, .clinic-gallery, .service-results-grid, .news-detail-text, .project-gallery-slider, [data-lightbox-gallery]'
+            '.home-results-gallery, .clinic-gallery, .service-results-grid, .news-detail-text, .rich-content, .project-gallery-slider, [data-lightbox-gallery]'
         );
 
         let group = [];

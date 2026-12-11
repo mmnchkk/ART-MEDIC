@@ -8,7 +8,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\DatePicker;
@@ -81,7 +81,14 @@ class SpecialistForm
                                 ->unique(ignoreRecord: true)
                                 ->columnSpanFull(),
                             FileUpload::make('image')->label('Фотография')->image()->disk('public')->directory('specialists')->required()->columnSpanFull(),
-                            Textarea::make('description')->label('Описание')->required()->columnSpanFull(),
+                            RichEditor::make('description')
+                                ->label('Описание')
+                                ->required()
+                                ->resizableImages()
+                                ->fileAttachmentsDisk('public')
+                                ->fileAttachmentsDirectory('specialists')
+                                ->helperText('Совет: кликните на изображение, чтобы изменить его размер за угловые маркеры или удалить клавишей Backspace/Delete.')
+                                ->columnSpanFull(),
                             TextInput::make('keywords')->label('Ключевые слова (SEO)')->maxLength(255)->nullable()->columnSpanFull(),
                             TextInput::make('experience')->label('Опыт (лет)')->numeric()->required(),
                             TextInput::make('count_operations')->label('Количество операций')->numeric()->default(0),

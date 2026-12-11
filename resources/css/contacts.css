@@ -62,7 +62,7 @@
     font-weight: 600;
     display: flex;
     align-items: flex-start;
-    color: #92B5DF;
+    color: #906365;
     margin: 0;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .contact-card {
-    background-color: #F6F8FA;
+    background-color: #F6F6F7;
     border-radius: 1rem;
     padding: 2rem;
     grid-column: span 6;
@@ -157,7 +157,7 @@
 }
 
 .contact-desc {
-    color: #64748B;
+    color: #6B7280;
 }
 
 .contact-socials {

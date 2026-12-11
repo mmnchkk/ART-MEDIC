@@ -37,7 +37,7 @@
                 @php
                     $firstService = $promotion->services->first();
                     $tagText = $firstService ? 'Акции / ' . $firstService->name : 'Акции';
-                    $cleanDesc = strip_tags($promotion->description);
+                    $cleanDesc = trim(strip_tags(html_entity_decode((string) $promotion->description, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                 @endphp
                 <a href="{{ route('promotions.show', $promotion->slug) }}" class="promotion-card">
                     <div class="promotion-card-image-col">

@@ -55,7 +55,7 @@
     font-weight: 600;
     display: flex;
     align-items: flex-start;
-    color: #92B5DF;
+    color: #906365;
     margin: 0;
     text-decoration: none;
     line-height: 1.2;
@@ -107,7 +107,7 @@
     padding: 0.65rem 1.4rem;
     border-radius: 9999px;
     border: none;
-    background: #F5F8FC;
+    background: #F6F6F7;
     font-family: Onest, sans-serif;
     font-size: 15px;
     font-weight: 500;
@@ -120,12 +120,12 @@
 }
 
 .home-specialists-filter:hover {
-    background: #EDF3FB;
+    background: #ECECEE;
     color: #000000;
 }
 
 .home-specialists-filter.active {
-    background: #37241B;
+    background: #773232;
     color: #ffffff;
 }
 
@@ -159,7 +159,7 @@
     aspect-ratio: 3 / 4.1;
     width: 100%;
     box-sizing: border-box;
-    background-color: #CAD4E2;
+    background-color: #E2E2E5;
     text-decoration: none;
     color: #ffffff;
     display: flex;
@@ -251,7 +251,7 @@
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: #37241B;
+    background: #773232;
     border: none;
     cursor: pointer;
     transition: opacity 0.2s ease, transform 0.2s ease;

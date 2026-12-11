@@ -7,7 +7,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Components\Group;
 use Filament\Forms\Components\Repeater;
 use Filament\Schemas\Components\Section;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Utilities\Get;
@@ -58,17 +58,22 @@ class ProjectForm
                                     ->displayFormat('d.m.Y')
                                     ->columnSpanFull(),
 
-                                Textarea::make('short_desc')
+                                RichEditor::make('short_desc')
                                     ->label('Краткое описание для карточки')
                                     ->placeholder('Короткий текст, который отображается в анонсах')
-                                    ->rows(2)
+                                    ->resizableImages()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('projects')
                                     ->required()
                                     ->columnSpanFull(),
 
-                                Textarea::make('description')
+                                RichEditor::make('description')
                                     ->label('Полное описание')
                                     ->placeholder('Детальное описание проекта...')
-                                    ->rows(4)
+                                    ->resizableImages()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('projects')
+                                    ->helperText('Совет: кликните на изображение, чтобы изменить его размер за угловые маркеры или удалить клавишей Backspace/Delete.')
                                     ->required()
                                     ->columnSpanFull(),
 
@@ -123,9 +128,13 @@ class ProjectForm
                                             ->placeholder('Например: Воршопы и мастер-классы')
                                             ->required(),
 
-                                        TextInput::make('description')
+                                        RichEditor::make('description')
                                             ->label('Описание формата')
-                                            ->required(),
+                                            ->resizableImages()
+                                            ->fileAttachmentsDisk('public')
+                                            ->fileAttachmentsDirectory('format_work')
+                                            ->required()
+                                            ->columnSpanFull(),
 
                                         FileUpload::make('image')
                                             ->label('Иллюстрация формата')

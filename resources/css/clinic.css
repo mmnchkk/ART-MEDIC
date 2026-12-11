@@ -92,7 +92,7 @@
     display: inline-flex;
     align-items: flex-start;
     width: fit-content;
-    color: #92B5DF;
+    color: #906365;
     line-height: 1.2;
 }
 
@@ -170,7 +170,7 @@
     height: 100%;
     min-height: 380px;
     max-height: 520px;
-    background: #F6F8FA;
+    background: #F6F6F7;
     align-self: stretch;
 }
 
@@ -263,7 +263,7 @@
 }
 
 .clinic-des-card {
-    background: #F6F8FA;
+    background: #F6F6F7;
     border-radius: 16px;
     padding: 1.5rem;
     box-sizing: border-box;
@@ -308,7 +308,7 @@
 
 /* Departments Section */
 .clinic-departments {
-    background: #F6F8FA;
+    background: #F6F6F7;
     border-radius: 24px;
     padding: 3rem 2.5rem;
     box-sizing: border-box;
@@ -462,7 +462,7 @@
     padding: 0 2.25rem;
     border: none;
     border-radius: 9999px;
-    background: #37241B;
+    background: #773232;
     color: #ffffff;
     font-family: Onest, sans-serif;
     font-size: 15px;
@@ -529,7 +529,7 @@
     padding: 0.65rem 1.35rem;
     border-radius: 9999px;
     border: none;
-    background: #F6F8FA;
+    background: #F6F6F7;
     font-family: Onest, sans-serif;
     font-size: 15px;
     font-weight: 500;
@@ -541,43 +541,51 @@
 }
 
 .clinic-filter:hover {
-    background: #eef2f6;
+    background: #ECECEE;
     color: #000000;
 }
 
 .clinic-filter.active {
-    background: #37241B;
+    background: #773232;
     color: #ffffff;
 }
 
 .clinic-gallery {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
 }
 
-@media (min-width: 640px) {
-    .clinic-gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-    }
+.clinic-gallery::-webkit-scrollbar {
+    display: none;
 }
 
 @media (min-width: 1024px) {
     .clinic-gallery {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
+        gap: 1.25rem;
     }
 }
 
 .clinic-gallery-item {
-    cursor: pointer;
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    cursor: zoom-in;
     overflow: hidden;
-    border-radius: 20px;
-    aspect-ratio: 4 / 3;
+    border-radius: 18px;
     position: relative;
-    background: #F6F8FA;
+    background: #F6F6F7;
     isolation: isolate;
+    scroll-snap-align: start;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -588,17 +596,39 @@
 
 .clinic-gallery-item img {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(10px);
-    transform: scale(1.08);
-    transition: filter 0.4s ease, transform 0.4s ease;
+    height: auto;
+    width: auto;
+    max-height: 280px;
+    max-width: calc(100vw - 2rem);
+    object-fit: contain;
+    filter: blur(12px);
+    transform: scale(1.06);
+    transition: filter 0.35s ease, transform 0.35s ease;
 }
 
-.clinic-gallery-item:hover img {
-    filter: blur(0);
-    transform: scale(1);
+@media (min-width: 640px) {
+    .clinic-gallery-item img {
+        height: 290px;
+        width: auto;
+        max-height: none;
+        max-width: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .clinic-gallery-item img {
+        height: 360px;
+        width: auto;
+        max-height: none;
+        max-width: none;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .clinic-gallery-item:hover img {
+        filter: blur(0);
+        transform: scale(1);
+    }
 }
 
 .clinic-pagination {
@@ -616,7 +646,7 @@
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: #37241B;
+    background: #773232;
     border: none;
     cursor: pointer;
     transition: opacity 0.2s ease, transform 0.2s ease;

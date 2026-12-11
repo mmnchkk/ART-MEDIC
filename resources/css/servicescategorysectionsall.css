@@ -75,7 +75,7 @@
 
 @media (min-width: 1024px) {
     .services-header {
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+        grid-template-columns: minmax(min-content, 1.1fr) minmax(0, 2fr);
         gap: 3rem;
     }
 }
@@ -88,11 +88,11 @@
     align-items: flex-start;
     width: fit-content;
     max-width: 100%;
-    color: #92B5DF;
+    color: #906365;
     line-height: 1.2;
     min-width: 0;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .services-title svg {
@@ -118,7 +118,7 @@
 
 @media (max-width: 768px) {
     .services-title {
-        font-size: 32px;
+        font-size: clamp(24px, 7vw, 32px);
     }
 
     .services-title svg {
@@ -198,8 +198,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
-    color: #94a3b8;
+    background: linear-gradient(135deg, #ECECEE 0%, #E4E4E7 100%);
+    color: #9CA3AF;
 }
 
 .service-card-image-placeholder svg {
@@ -233,7 +233,7 @@
 }
 
 .service-card:hover .service-card-title {
-    color: #92B5DF;
+    color: #906365;
 }
 
 .service-card-desc {

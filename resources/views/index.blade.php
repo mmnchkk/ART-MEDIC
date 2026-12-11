@@ -7,7 +7,7 @@
         Главная
     </x-slot:title>
 
-    <x-hero :clinic="$clinic ?? null" />
+    <x-hero :clinic="$clinic ?? null" :home-settings="$homeSettings ?? null" />
 
     <x-home-services :sections-all="$serviceSectionsAll ?? null" />
 
@@ -19,7 +19,7 @@
 
     <x-home-projects :projects="$projects ?? null" />
 
-    <x-home-work />
+    <x-home-work :home-settings="$homeSettings ?? null" />
 
     <div class="reviews-page">
         <x-reviews-section :reviews="\App\Models\Review::all()" />

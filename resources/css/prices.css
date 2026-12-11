@@ -33,9 +33,81 @@
     }
 }
 
+/* Хлебные крошки */
+.prices-breadcrumbs {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.prices-breadcrumbs a {
+    color: #1A1D20;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.prices-breadcrumbs a:hover {
+    opacity: 0.7;
+}
+
+.prices-breadcrumbs .separator {
+    width: 14px;
+    height: 14px;
+    color: #9ca3af;
+    flex-shrink: 0;
+}
+
+.prices-breadcrumbs .current {
+    color: #6b7280;
+}
+
+/* Контейнер виджета MedFlex */
+.prices-widget-wrap {
+    width: 100%;
+    min-width: 0;
+    min-height: 56rem;
+}
+
+/*
+ * MedFlex добавляет разметку после загрузки скрипта. По умолчанию сам виджет
+ * ограничивает себя небольшой фиксированной шириной, из-за чего на десктопе
+ * он оказывается "островком" слева. Растягиваем как его корневой элемент,
+ * так и iframe, если провайдер использует его для вывода прайс-листа.
+ */
+#medflexPricesWidgetData,
+#medflexPricesWidgetData > *,
+#medflexPricesWidgetData iframe {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+
+#medflexPricesWidgetData iframe {
+    min-height: 56rem;
+    border: 0;
+}
+
+@media (min-width: 640px) {
+    #medflexPricesWidgetData > * {
+        min-height: 56rem !important;
+    }
+}
+
+@media (max-width: 639px) {
+    .prices-widget-wrap,
+    #medflexPricesWidgetData iframe {
+        min-height: 32rem;
+    }
+}
+
 /* Заголовок страницы (стиль как в doc-title / spec-back-title) */
 .prices-header {
-    margin-bottom: 3.5rem;
+    margin-bottom: 3rem;
 }
 
 .prices-title {
@@ -43,7 +115,7 @@
     font-weight: 600;
     display: inline-flex;
     align-items: center;
-    color: #92B5DF;
+    color: #906365;
     margin: 0;
     text-decoration: none;
     line-height: 1.2;
@@ -94,7 +166,7 @@
 
 /* Карточка секции — в точности как .doc-section */
 .prices-section {
-    background-color: #F6F8FA;
+    background-color: #F6F6F7;
     border-radius: 1rem;
     overflow: hidden;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -143,7 +215,7 @@
 .prices-section-from {
     font-size: 16px;
     font-weight: 400;
-    color: #94A3B8;
+    color: #9CA3AF;
     white-space: nowrap;
 }
 
@@ -172,9 +244,11 @@
     .prices-section-btn {
         padding: 1.25rem 1.25rem;
     }
+
     .prices-content {
         padding: 0 1.25rem 1.5rem 1.25rem;
     }
+
     .prices-section-title {
         font-size: 18px;
     }
@@ -200,9 +274,9 @@
 .prices-table th {
     background: transparent;
     font-weight: 500;
-    color: #475569;
+    color: #52525B;
     padding: 0.75rem 0.75rem;
-    border-bottom: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E4E4E7;
     text-align: left;
     vertical-align: bottom;
     white-space: normal;
@@ -237,7 +311,7 @@
 
 .prices-table td {
     padding: 1.1rem 0.75rem;
-    border-bottom: 1px solid #E8EEF5;
+    border-bottom: 1px solid #E8E8EA;
     vertical-align: top;
 }
 
@@ -246,17 +320,17 @@
 }
 
 .prices-table tbody tr:hover td {
-    background-color: #EDF3FB;
+    background-color: #ECECEE;
 }
 
 .prices-table .td-code {
-    color: #64748B;
+    color: #6B7280;
     font-size: 13px;
     white-space: nowrap;
 }
 
 .prices-table .td-mis {
-    color: #64748B;
+    color: #6B7280;
     font-size: 13px;
     white-space: nowrap;
 }
@@ -268,7 +342,7 @@
 
 .prices-table .td-time {
     text-align: center;
-    color: #475569;
+    color: #52525B;
     white-space: nowrap;
 }
 
@@ -286,7 +360,7 @@
     gap: 1.5rem;
     margin-top: 0.35rem;
     font-size: 12px;
-    color: #64748B;
+    color: #6B7280;
 }
 
 .prices-cats-values {
@@ -307,7 +381,7 @@
 .prices-table-note {
     font-size: 12px;
     line-height: 1.4;
-    color: #64748B;
+    color: #6B7280;
     margin-top: 0.75rem;
     font-style: normal;
 }
@@ -315,7 +389,7 @@
 /* Разделитель между таблицами */
 .prices-table-divider {
     height: 1px;
-    background: #E2E8F0;
+    background: #E4E4E7;
     margin: 1.75rem 0;
 }
 
@@ -324,6 +398,7 @@
     .prices-title {
         font-size: 32px;
     }
+
     .prices-title svg {
         width: 26px;
         height: 26px;
@@ -334,10 +409,12 @@
     .prices-title {
         font-size: 26px;
     }
+
     .prices-title svg {
         width: 22px;
         height: 22px;
     }
+
     .prices-table {
         min-width: 640px;
     }

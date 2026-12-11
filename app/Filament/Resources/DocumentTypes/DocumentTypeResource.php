@@ -13,12 +13,15 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class DocumentTypeResource extends Resource
 {
     protected static ?string $model = DocumentType::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
+    protected static string|UnitEnum|null $navigationGroup = 'Клиника и персонал';
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $navigationLabel = 'Документы';
     protected static ?string $modelLabel = 'Вид документа';

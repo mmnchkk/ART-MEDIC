@@ -4,7 +4,7 @@
 
 <x-main>
     <x-slot:title>{{ $specialist->full_name }} | Арт-Медика</x-slot:title>
-    <x-slot:description>{{ strip_tags($specialist->description) }}</x-slot:description>
+    <x-slot:description>{{ trim(strip_tags(html_entity_decode((string) $specialist->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}</x-slot:description>
     <x-slot:keywords>{{ $specialist->keywords }}</x-slot:keywords>
 
     <div class="spec-page">
@@ -44,7 +44,7 @@
                     @endif
                 </div>
 
-                <a href="https://booking.medflex.ru/?user=176b72f48c940d2370217d001935a7e4&isRoundWidget=true" target="_blank" rel="noopener noreferrer" class="spec-btn-appointment">
+                <a href="{{ $bookingUrl ?? \App\Models\Contact::DEFAULT_BOOKING_URL }}" target="_blank" rel="noopener noreferrer" class="spec-btn-appointment">
                     Записаться на приём
                 </a>
             </div>
@@ -55,9 +55,12 @@
                     {{ $specialist->full_name }}
                 </h1>
 
-                <p class="spec-bio-text">
-                    {{ $specialist->description }}
-                </p>
+                @php
+                    $cleanSpecDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $specialist->description);
+                @endphp
+                <div class="spec-bio-text rich-content">
+                    {!! $cleanSpecDesc !== strip_tags($cleanSpecDesc) ? $cleanSpecDesc : nl2br(e($cleanSpecDesc)) !!}
+                </div>
 
                 <!-- Метрики (стиль карточек .clinic-des-card) -->
                 @if($specialist->experience || !empty($specialist->count_operations) || !empty($specialist->percentage_reviews))
@@ -203,7 +206,7 @@
         @if($resultsList->count() > 0)
             <div class="clinic-title">
                 <div class="clinic-title-nav">
-                    <h1>Результат операций</h1>
+                    <h1>Результаты операций</h1>
                     <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H9M17 7V15"></path>
                     </svg>
@@ -227,12 +230,20 @@
                     @foreach($resultsList as $res)
                         <div class="clinic-gallery-item" data-service="service-{{ $res->service_id }}">
                             <img src="{{ asset('storage/' . $res->image) }}" alt="{{ $res->service?->name ?? 'Результат операции' }}">
+                            <span class="result-zoom-badge" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg>
+                            </span>
                         </div>
                     @endforeach
                 </div>
 
                 <!-- Стрелки пагинации галереи (по краям слева и справа) -->
-                <div class="clinic-pagination">
+                <div class="clinic-pagination" id="specResultsPagination">
                     <button type="button" class="pagination-arrow" id="specPrevBtn" aria-label="Назад">
                         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
@@ -248,88 +259,89 @@
 
             <script>
                 document.addEventListener('DOMContentLoaded', function () {
+                    const gallery = document.getElementById('specGallery');
+                    if (!gallery) return;
+
                     const filterButtons = document.querySelectorAll('#specResultsSection .clinic-filter');
-                    const galleryItems = Array.from(document.querySelectorAll('#specGallery .clinic-gallery-item'));
+                    const galleryItems = Array.from(gallery.querySelectorAll('.clinic-gallery-item'));
                     const prevBtn = document.getElementById('specPrevBtn');
                     const nextBtn = document.getElementById('specNextBtn');
-                    const ITEMS_PER_PAGE = 3;
+                    const paginationWrap = document.getElementById('specResultsPagination');
 
                     let currentFilter = 'all';
-                    let currentPage = 1;
 
-                    function getFilteredItems() {
-                        if (currentFilter === 'all') {
-                            return galleryItems;
-                        }
-                        return galleryItems.filter(item => item.getAttribute('data-service') === currentFilter);
-                    }
+                    function updateButtons() {
+                        const maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+                        const needsScroll = maxScroll > 4;
 
-                    function renderGallery() {
-                        const filtered = getFilteredItems();
-                        const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-
-                        if (currentPage > totalPages) {
-                            currentPage = 1;
+                        if (paginationWrap) {
+                            paginationWrap.style.display = needsScroll ? 'flex' : 'none';
                         }
 
-                        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-                        const endIndex = startIndex + ITEMS_PER_PAGE;
-
-                        galleryItems.forEach(item => {
-                            item.style.display = 'none';
-                        });
-
-                        filtered.forEach((item, index) => {
-                            if (index >= startIndex && index < endIndex) {
-                                item.style.display = 'block';
-                            }
-                        });
+                        const atStart = gallery.scrollLeft <= 4;
+                        const atEnd = gallery.scrollLeft >= maxScroll - 4;
 
                         if (prevBtn) {
-                            prevBtn.disabled = currentPage <= 1;
-                            prevBtn.style.opacity = currentPage <= 1 ? '0.35' : '1';
-                            prevBtn.style.cursor = currentPage <= 1 ? 'not-allowed' : 'pointer';
+                            prevBtn.disabled = atStart;
+                            prevBtn.style.opacity = atStart ? '0.35' : '1';
+                            prevBtn.style.cursor = atStart ? 'not-allowed' : 'pointer';
                         }
 
                         if (nextBtn) {
-                            nextBtn.disabled = currentPage >= totalPages;
-                            nextBtn.style.opacity = currentPage >= totalPages ? '0.35' : '1';
-                            nextBtn.style.cursor = currentPage >= totalPages ? 'not-allowed' : 'pointer';
+                            nextBtn.disabled = atEnd;
+                            nextBtn.style.opacity = atEnd ? '0.35' : '1';
+                            nextBtn.style.cursor = atEnd ? 'not-allowed' : 'pointer';
                         }
+                    }
+
+                    function applyFilter() {
+                        galleryItems.forEach(item => {
+                            const match = currentFilter === 'all' || item.getAttribute('data-service') === currentFilter;
+                            item.style.display = match ? 'block' : 'none';
+                        });
+                        gallery.scrollLeft = 0;
+                        requestAnimationFrame(updateButtons);
+                    }
+
+                    function getScrollStep() {
+                        const visible = galleryItems.find(item => item.style.display !== 'none');
+                        return visible ? Math.max(visible.offsetWidth + 16, gallery.clientWidth * 0.5) : gallery.clientWidth * 0.7;
                     }
 
                     filterButtons.forEach(btn => {
                         btn.addEventListener('click', function () {
                             filterButtons.forEach(b => b.classList.remove('active'));
                             this.classList.add('active');
-
-                            currentFilter = this.getAttribute('data-filter');
-                            currentPage = 1;
-                            renderGallery();
+                            currentFilter = this.getAttribute('data-filter') || 'all';
+                            applyFilter();
                         });
                     });
 
                     if (prevBtn) {
                         prevBtn.addEventListener('click', function () {
-                            if (currentPage > 1) {
-                                currentPage--;
-                                renderGallery();
-                            }
+                            gallery.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
                         });
                     }
 
                     if (nextBtn) {
                         nextBtn.addEventListener('click', function () {
-                            const filtered = getFilteredItems();
-                            const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
-                            if (currentPage < totalPages) {
-                                currentPage++;
-                                renderGallery();
-                            }
+                            gallery.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
                         });
                     }
 
-                    renderGallery();
+                    gallery.addEventListener('scroll', updateButtons, { passive: true });
+                    window.addEventListener('resize', updateButtons);
+                    galleryItems.forEach(item => {
+                        const img = item.querySelector('img');
+                        if (img && !img.complete) {
+                            img.addEventListener('load', updateButtons);
+                        }
+                    });
+                    if (typeof ResizeObserver !== 'undefined') {
+                        new ResizeObserver(updateButtons).observe(gallery);
+                    }
+
+                    applyFilter();
                 });
             </script>
         @endif

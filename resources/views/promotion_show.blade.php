@@ -7,7 +7,7 @@
     <x-slot:title>
         {{ $promotion->name }} | Арт-Медика
     </x-slot:title>
-    <x-slot:description>{{ strip_tags($promotion?->description) }}</x-slot:description>
+    <x-slot:description>{{ trim(strip_tags(html_entity_decode((string) $promotion?->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}</x-slot:description>
     <x-slot:keywords>{{ $promotion->keywords }}</x-slot:keywords>
 
     <div class="promotions-page">
@@ -63,8 +63,11 @@
             </div>
 
             <div class="promotions-detail-body">
-                <div class="promotions-detail-text">
-                    {!! strip_tags(preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', $promotion->description), '<p><a><br><ul><ol><li><strong><em><b><i><h2><h3><h4><span><div>') !!}
+                @php
+                    $cleanPromoDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $promotion->description);
+                @endphp
+                <div class="promotions-detail-text rich-content">
+                    {!! $cleanPromoDesc !== strip_tags($cleanPromoDesc) ? $cleanPromoDesc : nl2br(e($cleanPromoDesc)) !!}
                 </div>
 
                 @if ($promotion->date)
@@ -100,7 +103,7 @@
                         @php
                             $otherService = $other->services->first();
                             $otherTag = $otherService ? 'Акции / ' . $otherService->name : 'Акции';
-                            $otherCleanDesc = strip_tags($other->description);
+                            $otherCleanDesc = trim(strip_tags(html_entity_decode((string) $other->description, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                         @endphp
                         <a href="{{ route('promotions.show', $other->slug) }}" class="promotion-card">
                             <div class="promotion-card-image-col">

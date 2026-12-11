@@ -19,7 +19,7 @@ class ProjectsTable
                     ->icon('heroicon-o-folder')
                     ->searchable()
                     ->sortable()
-                    ->description(fn ($record) => $record->short_desc ? \Illuminate\Support\Str::limit($record->short_desc, 50) : null),
+                    ->description(fn ($record) => $record->short_desc ? \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) $record->short_desc))), 50) : null),
 
                 TextColumn::make('slug')
                     ->label('Slug')

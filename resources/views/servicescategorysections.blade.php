@@ -6,7 +6,7 @@
     <x-slot:title>
         {{ !empty($sectionAll?->name) ? $sectionAll->name . ' | Арт-Медика' : 'Услуги | Арт-Медика' }}
     </x-slot:title>
-    <x-slot:description>{{ strip_tags($sectionAll?->description) }}</x-slot:description>
+    <x-slot:description>{{ trim(strip_tags(html_entity_decode((string) $sectionAll?->description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}</x-slot:description>
     <x-slot:keywords>{{ $sectionAll?->keywords }}</x-slot:keywords>
 
     <div class="services-sections-page">
@@ -36,9 +36,12 @@
                 </h1>
 
                 @if(!empty($sectionAll->description))
-                    <p class="services-sections-desc">
-                        {{ $sectionAll->description }}
-                    </p>
+                    @php
+                        $cleanSecAllDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $sectionAll->description);
+                    @endphp
+                    <div class="services-sections-desc rich-content">
+                        {!! $cleanSecAllDesc !== strip_tags($cleanSecAllDesc) ? $cleanSecAllDesc : nl2br(e($cleanSecAllDesc)) !!}
+                    </div>
                 @endif
             </div>
         @endif
@@ -51,7 +54,12 @@
                         <div class="services-section-content-top">
                             <h2 class="services-section-name">{{ $item->name }}</h2>
                             @if(!empty($item->description))
-                                <div class="services-section-text">{{ trim(preg_replace("/[\r\n]{3,}/", "\n\n", $item->description)) }}</div>
+                                @php
+                                    $cleanSecDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $item->description);
+                                @endphp
+                                <div class="services-section-text rich-content">
+                                    {!! $cleanSecDesc !== strip_tags($cleanSecDesc) ? $cleanSecDesc : nl2br(e($cleanSecDesc)) !!}
+                                </div>
                             @endif
                         </div>
                         <div class="services-section-content-bottom">

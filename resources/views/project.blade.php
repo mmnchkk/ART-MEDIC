@@ -7,7 +7,7 @@
     <x-slot:title>
         {{ $project->name }}
     </x-slot:title>
-    <x-slot:description>{{ strip_tags($project->description ?: $project->short_desc) }}</x-slot:description>
+    <x-slot:description>{{ trim(strip_tags(html_entity_decode((string) ($project->description ?: $project->short_desc), ENT_QUOTES | ENT_HTML5, 'UTF-8'))) }}</x-slot:description>
     <x-slot:keywords>{{ $project->keywords }}</x-slot:keywords>
 
     <div class="projects-page">
@@ -24,7 +24,12 @@
         <div class="project-detail-header">
             <h1 class="project-detail-title">{{ $project->name }}</h1>
             @if($project->short_desc)
-                <div class="project-detail-subtitle">{{ $project->short_desc }}</div>
+                @php
+                    $cleanProjectShort = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $project->short_desc);
+                @endphp
+                <div class="project-detail-subtitle rich-content">
+                    {!! $cleanProjectShort !== strip_tags($cleanProjectShort) ? $cleanProjectShort : nl2br(e($cleanProjectShort)) !!}
+                </div>
             @endif
         </div>
 
@@ -42,31 +47,41 @@
 
         <!-- Описание проекта -->
         @if($project->description)
+        @php
+            $cleanProjectDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $project->description);
+            $isHtmlProjectDesc = $cleanProjectDesc !== strip_tags($cleanProjectDesc);
+        @endphp
         <div class="project-desc-layout">
             <h2 class="project-section-heading">Описание проекта</h2>
-            <div class="project-desc-columns">
-                @php
-                    $paragraphs = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $project->description))));
-                    if (count($paragraphs) === 0 && !empty($project->description)) {
-                        $paragraphs = [$project->description];
-                    }
-                    $half = ceil(count($paragraphs) / 2);
-                    $col1 = array_slice($paragraphs, 0, $half);
-                    $col2 = array_slice($paragraphs, $half);
-                @endphp
-                <div class="project-desc-col">
-                    @foreach($col1 as $p)
-                        <p>{{ $p }}</p>
-                    @endforeach
+            @if($isHtmlProjectDesc)
+                <div class="project-desc-rich rich-content" style="font-size: 16px; line-height: 1.65; color: #4B5563;">
+                    {!! $cleanProjectDesc !!}
                 </div>
-                @if(count($col2) > 0)
-                <div class="project-desc-col">
-                    @foreach($col2 as $p)
-                        <p>{{ $p }}</p>
-                    @endforeach
+            @else
+                <div class="project-desc-columns">
+                    @php
+                        $paragraphs = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $cleanProjectDesc))));
+                        if (count($paragraphs) === 0 && !empty($cleanProjectDesc)) {
+                            $paragraphs = [$cleanProjectDesc];
+                        }
+                        $half = ceil(count($paragraphs) / 2);
+                        $col1 = array_slice($paragraphs, 0, $half);
+                        $col2 = array_slice($paragraphs, $half);
+                    @endphp
+                    <div class="project-desc-col">
+                        @foreach($col1 as $p)
+                            <p>{{ $p }}</p>
+                        @endforeach
+                    </div>
+                    @if(count($col2) > 0)
+                    <div class="project-desc-col">
+                        @foreach($col2 as $p)
+                            <p>{{ $p }}</p>
+                        @endforeach
+                    </div>
+                    @endif
                 </div>
-                @endif
-            </div>
+            @endif
         </div>
         @endif
 
@@ -114,7 +129,12 @@
                         <div class="project-format-overlay"></div>
                         <div class="project-format-info">
                             <h3 class="project-format-name">{{ $format->name }}</h3>
-                            <p class="project-format-text">{{ $format->description }}</p>
+                            @php
+                                $cleanFmtDesc = preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', (string) $format->description);
+                            @endphp
+                            <div class="project-format-text rich-content">
+                                {!! $cleanFmtDesc !== strip_tags($cleanFmtDesc) ? $cleanFmtDesc : nl2br(e($cleanFmtDesc)) !!}
+                            </div>
                         </div>
                     </div>
                 @endforeach
